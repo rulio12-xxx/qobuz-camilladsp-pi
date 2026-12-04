@@ -90,7 +90,9 @@ Résultat avant/après, niveaux calibrés et ramenés à 0 dB de volume, au micr
 
 - **Les mousses amortissaient le mode à 212 Hz d'environ 4,5 dB.** Sans elles, il dépasse le pic d'accord de près de 6 dB à la sortie de l'évent : ce mode est la résonance qu'on entend.
 - L'accord ne bouge pas : le rembourrage n'est pas la cause de l'accord bas.
-- Conseil : remettre les mousses, et en ajouter là où le mode vertical est le plus fort, c'est-à-dire sur les faces haute et basse (ventres de pression) ; ou mettre une couche de laine épaisse à mi-hauteur, là où la vitesse de l'air est maximale. Puis remesurer : le but est que le pic à 212 Hz descende sous le pic d'accord, à -10 dB ou moins.
+- **Essai d'une mousse à mi-hauteur (session 2026-12-04d, 14 h)** : le mode à 212 Hz tombe à **+0,3 dB** du pic d'accord, contre +5,7 dB sans elle et +1,3 dB avec toutes les mousses du matin. Sa saillie passe de 13,2 à 8,5 dB : c'est au moins aussi bien que le matin, avec une seule mousse bien placée. Le pic d'accord, à 54 Hz, est environ 3 dB plus bas au micro de l'évent. Ça peut venir d'un léger amortissement de l'évent ou d'un micro déplacé. Les mesures à -20 et -10 dB sont identiques.
+- Pour descendre encore, l'objectif restant à -10 dB : une couche plus épaisse ou plus dense à mi-hauteur (laine polyester ou laine de roche sur 5 à 10 cm, sur toute la section), en gardant la mousse du bas.
+- Conseil initial : remettre les mousses, et en ajouter là où le mode vertical est le plus fort, c'est-à-dire sur les faces haute et basse (ventres de pression) ; ou mettre une couche de laine épaisse à mi-hauteur, là où la vitesse de l'air est maximale. Puis remesurer : le but est que le pic à 212 Hz descende sous le pic d'accord, à -10 dB ou moins.
 
 ## À faire au retour
 1. ~~Calibrer les deux micros~~ : fait à 13 h 47.
