@@ -127,7 +127,18 @@ Variante camilladsp-fichiers-ext.yml : Lowshelf 40 Hz +4 dB (slope 6) puis passe
 - À 0 dB de volume, la réponse est identique à -20 dB à ±0,3 dB : pas de compression à ce niveau, même sans flare.
 - Conseil : remettre le flare interne. Il ne coûte rien, il donne un léger plus dans le grave, et il protège contre le souffle à fort niveau (Salvatti et al. 2002).
 
-## Réserve sur les tests d'évents bouchés
+## Sans aucun flare interne (2026-12-04j, 14 h 40)
+
+| Somme (dB, rapportée au woofer à 150-200 Hz) | 25 Hz | 30 | 35 | 40 | 45 | 50 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2 flares internes | -13,2 | -9,6 | -4,2 | +1,0 | +0,3 | +3,8 |
+| 1 retiré | -14,0 | -10,7 | -5,2 | +0,2 | -0,4 | +3,6 |
+| 0 flare interne | -14,8 | -11,7 | -6,1 | -0,6 | -1,0 | +3,3 |
+
+- Sans les flares internes, l'évent est plus court : l'accord monte un peu (48,8 contre 48,3 Hz) et on perd **1,5 à 2 dB entre 25 et 45 Hz**. L'effet est progressif, un flare puis deux.
+- Pas de compression à 0 dB, même sans flare. Le pic à 212 Hz ne change pas.
+- **Conclusion : remettre les deux flares internes.**
+
 Les bouchons n'étaient sans doute pas étanches. Avec les deux évents bouchés, le woofer garde un creux de 18 dB vers 46 Hz, alors qu'une caisse vraiment close n'en aurait pas. Les chiffres « clos » de 04g sont donc pessimistes, et ceux de 04f ne correspondent pas exactement à un seul évent. La conclusion pratique tient toujours (garder les deux évents), mais il faudrait un bouchage étanche (carton et ruban adhésif, ou bouchon serré) pour des chiffres exacts.
 
 1. Mesure au sonomètre du bruit rose à la place d'écoute (event.py rose G --mesure), pour les notes au niveau cible.
