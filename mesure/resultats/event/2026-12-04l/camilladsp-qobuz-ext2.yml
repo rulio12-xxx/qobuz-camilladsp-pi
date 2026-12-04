@@ -1,0 +1,65 @@
+title: qobuz - sans traitement (remise a zero 26/11/2026) + VARIANTE ext2 (bump 30
+  Hz +6 Q1.5, HP 18 Hz o4)
+description: 'Aucun filtre : seulement un gain fixe (niveau). loud_bass/loud_treble
+  definis mais hors pipeline (service loudness sans effet). Ancien etat : ~/camilladsp/restaurer-avant-zero.sh'
+devices:
+  samplerate: 44100
+  chunksize: 2048
+  queuelimit: 4
+  silence_threshold: -80
+  silence_timeout: 200
+  enable_rate_adjust: true
+  capture_samplerate: 44100
+  capture:
+    type: Alsa
+    channels: 2
+    device: hw:10,1
+    format: F32_LE
+  playback:
+    type: Alsa
+    channels: 2
+    device: hw:CARD=II,DEV=0
+    format: S32_LE
+filters:
+  preamp:
+    type: Gain
+    description: niveau fixe, regle pour ne pas monter le volume par rapport a avant
+      le 26/11
+    parameters:
+      gain: -29.5
+  loud_bass:
+    type: Biquad
+    parameters:
+      type: Peaking
+      freq: 80
+      gain: 0.0
+      q: 4.0
+  loud_treble:
+    type: Biquad
+    parameters:
+      type: Peaking
+      freq: 3500
+      gain: 0.0
+      q: 1.2
+  ext2_bump:
+    type: Biquad
+    parameters:
+      type: Peaking
+      freq: 30
+      gain: 6.0
+      q: 1.5
+  ext2_hp:
+    type: BiquadCombo
+    parameters:
+      type: ButterworthHighpass
+      freq: 18
+      order: 4
+pipeline:
+- type: Filter
+  channels:
+  - 0
+  - 1
+  names:
+  - preamp
+  - ext2_bump
+  - ext2_hp

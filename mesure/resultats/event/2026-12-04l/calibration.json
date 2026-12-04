@@ -1,0 +1,51 @@
+{
+ "actuelle": {
+  "niveau_calibreur_db": 94.0,
+  "pa_par_unite": 39.40948952153609,
+  "niveau_lu_dbfs": -31.89,
+  "spl_a_0dbfs_rms": 125.89,
+  "frequence_hz": 997.4,
+  "date": "2026-12-04T13:49:17",
+  "entree": 1
+ },
+ "entrees": {
+  "2": {
+   "niveau_calibreur_db": 94.0,
+   "pa_par_unite": 28.01346433285079,
+   "niveau_lu_dbfs": -28.93,
+   "spl_a_0dbfs_rms": 122.93,
+   "frequence_hz": 997.4,
+   "date": "2026-12-04T13:47:41",
+   "entree": 2
+  },
+  "1": {
+   "niveau_calibreur_db": 94.0,
+   "pa_par_unite": 39.40948952153609,
+   "niveau_lu_dbfs": -31.89,
+   "spl_a_0dbfs_rms": 125.89,
+   "frequence_hz": 997.4,
+   "date": "2026-12-04T13:49:17",
+   "entree": 1
+  }
+ },
+ "historique": [
+  {
+   "niveau_calibreur_db": 94.0,
+   "pa_par_unite": 28.01346433285079,
+   "niveau_lu_dbfs": -28.93,
+   "spl_a_0dbfs_rms": 122.93,
+   "frequence_hz": 997.4,
+   "date": "2026-12-04T13:47:41",
+   "entree": 2
+  },
+  {
+   "niveau_calibreur_db": 94.0,
+   "pa_par_unite": 39.40948952153609,
+   "niveau_lu_dbfs": -31.89,
+   "spl_a_0dbfs_rms": 125.89,
+   "frequence_hz": 997.4,
+   "date": "2026-12-04T13:49:17",
+   "entree": 1
+  }
+ ]
+}
