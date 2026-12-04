@@ -95,7 +95,19 @@ Résultat avant/après, niveaux calibrés et ramenés à 0 dB de volume, au micr
 - Pour descendre encore, l'objectif restant à -10 dB : une couche plus épaisse ou plus dense à mi-hauteur (laine polyester ou laine de roche sur 5 à 10 cm, sur toute la section), en gardant la mousse du bas.
 - Conseil initial : remettre les mousses, et en ajouter là où le mode vertical est le plus fort, c'est-à-dire sur les faces haute et basse (ventres de pression) ; ou mettre une couche de laine épaisse à mi-hauteur, là où la vitesse de l'air est maximale. Puis remesurer : le but est que le pic à 212 Hz descende sous le pic d'accord, à -10 dB ou moins.
 
-## À faire au retour
+## Test d'un évent bouché (2026-12-04f, 14 h 15)
+- L'accord descend : le pic de l'évent ouvert passe de 53 à 41 Hz, et le creux du woofer vers 35 Hz.
+- Somme woofer + évent à 1 m, rapportée au woofer seul à 150-200 Hz, mêmes micros et même calibration :
+
+| Hz | 20 | 25 | 30 | 35 | 40 | 45 | 50 | 55 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2 évents ouverts | -18,4 | -13,2 | -9,6 | -4,2 | +1,0 | +0,3 | +3,8 | +4,4 |
+| 1 évent bouché | -18,6 | -12,9 | -9,8 | -4,8 | -1,3 | -4,2 | -1,9 | -0,9 |
+
+- **Boucher un évent ne fait rien gagner sous 35 Hz et fait perdre 2 à 6 dB entre 40 et 55 Hz.** On garde les deux évents.
+- Au-dessus de 60 Hz, le micro de l'évent capte aussi le woofer, et la somme y est surestimée d'environ 3 dB. La comparaison reste valable sous 55 Hz, là où l'évent domine.
+- Pour plus d'extension, le plus efficace est une remontée douce à la DSP entre 25 et 40 Hz, avec un passe-haut vers 20 Hz pour protéger le woofer sous l'accord. La marge est énorme : 0,14 mm d'excursion à 20 Hz au volume 0 dB, pour un Xmax de 7 mm.
+
 1. ~~Calibrer les deux micros~~ : fait à 13 h 47.
 1b. Mesure au sonomètre du bruit rose à la place d'écoute (event.py rose G --mesure), pour les notes au niveau cible.
 1c. (ancien) Calibrer les deux micros au calibrateur 94 dB : `event.py calib 2026-12-04 --niveau 94 --entree 1`, puis `--entree 2`. On obtiendra ainsi le SPL, la vitesse de l'air, le rapport évent/woofer et des notes justes.
