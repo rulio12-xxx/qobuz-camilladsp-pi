@@ -43,34 +43,57 @@
    "h2_a_hz": 20.0,
    "h3_max_pct": 0.0,
    "h3_a_hz": 20.0,
-   "pic_micro_dbfs": -39.0,
+   "pic_micro_dbfs": -38.8,
    "gain_config_db": -22.5,
    "volume_effectif_db": -62.5
   },
   {
    "volume_db": -34.0,
-   "compression_max_db": -2.02,
-   "compression_a_hz": 20.0,
+   "compression_max_db": -0.39,
+   "compression_a_hz": 44.9,
    "h2_max_pct": 0.0,
    "h2_a_hz": 20.0,
    "h3_max_pct": 0.0,
    "h3_a_hz": 20.0,
-   "pic_micro_dbfs": -33.2,
+   "pic_micro_dbfs": -33.3,
    "gain_config_db": -22.5,
    "volume_effectif_db": -56.5
   },
   {
    "volume_db": -28.0,
-   "compression_max_db": -5.23,
-   "compression_a_hz": 20.0,
+   "compression_max_db": -0.43,
+   "compression_a_hz": 35.6,
    "h2_max_pct": 0.0,
    "h2_a_hz": 20.0,
    "h3_max_pct": 0.0,
    "h3_a_hz": 20.0,
-   "pic_micro_dbfs": -27.4,
+   "pic_micro_dbfs": -27.5,
    "gain_config_db": -22.5,
-   "volume_effectif_db": -50.5,
-   "arret": "compression -5.23 dB a 20.0 Hz"
+   "volume_effectif_db": -50.5
+  },
+  {
+   "volume_db": -24.0,
+   "compression_max_db": -0.46,
+   "compression_a_hz": 44.9,
+   "h2_max_pct": 0.22,
+   "h2_a_hz": 142.5,
+   "h3_max_pct": 0.0,
+   "h3_a_hz": 20.0,
+   "pic_micro_dbfs": -23.5,
+   "gain_config_db": -22.5,
+   "volume_effectif_db": -46.5
+  },
+  {
+   "volume_db": -20.0,
+   "compression_max_db": -0.41,
+   "compression_a_hz": 44.9,
+   "h2_max_pct": 0.33,
+   "h2_a_hz": 142.5,
+   "h3_max_pct": 0.93,
+   "h3_a_hz": 56.6,
+   "pic_micro_dbfs": -19.5,
+   "gain_config_db": -22.5,
+   "volume_effectif_db": -42.5
   }
  ],
  "calibration": null
