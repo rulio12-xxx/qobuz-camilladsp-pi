@@ -1,0 +1,5 @@
+-rw-rw-r-- 1 rulio12 rulio12 1568 Dec  4 15:09 camilladsp-fichiers.yml.avant-grave25-2026-12-04
+-rw-rw-r-- 1 rulio12 rulio12 1568 Dec  4 15:09 camilladsp-fichiers.yml.avant-tube.avant-grave25-2026-12-04
+-rw-rw-r-- 1 rulio12 rulio12 1563 Dec  4 15:09 camilladsp-qobuz.yml.avant-grave25-2026-12-04
+-rw-rw-r-- 1 rulio12 rulio12 1563 Dec  4 15:09 camilladsp-qobuz.yml.avant-tube.avant-grave25-2026-12-04
+-rw-rw-r-- 1 rulio12 rulio12 1563 Dec  4 15:09 camilladsp.yml.avant-grave25-2026-12-04
