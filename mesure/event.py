@@ -3,6 +3,7 @@
 
     python3 event.py gen                                  # cree ~/musique/event_G.wav et event_D.wav (une fois)
     python3 event.py mesure <session> <nom>               # joue + enregistre + deconvolue + sauvegarde
+    python3 event.py mesure2 <session> G [--woofer-entree 2]  # woofer + event en meme temps (2 micros)
     python3 event.py analyse <session> [options cotes] [--spl V:SPL]  # analyse + notes /10
     python3 event.py calib <session> --niveau 94          # calibreur micro (94 ou 114 dB, 1 kHz)
     python3 event.py rose G                               # bruit rose pour calibrer le sonometre (--spl)
@@ -160,11 +161,15 @@ def calibration_path(session):
     return os.path.join(OUT, session, "calibration.json")
 
 
-def lire_calibration(session):
+def lire_calibration(session, entree=None):
+    """Calibration en cours ; avec entree (1 ou 2), celle de ce micro si elle existe."""
     p = calibration_path(session)
     if not os.path.exists(p):
         return None
-    return json.load(open(p))["actuelle"]
+    d = json.load(open(p))
+    if entree is not None:
+        return (d.get("entrees") or {}).get(str(entree))
+    return d["actuelle"]
 
 
 def calib_depuis_enregistrement(rec, niveau_db):
@@ -193,7 +198,7 @@ def calib_depuis_enregistrement(rec, niveau_db):
             "spl_a_0dbfs_rms": round(niveau_db - 20 * np.log10(r), 2), "frequence_hz": round(f_pic, 1)}
 
 
-def calib(session, niveau_db, rec=None):
+def calib(session, niveau_db, rec=None, entree=1):
     """Enregistre le calibreur pose sur le micro et memorise la calibration de la session.
     A refaire a chaque changement de gain du Scarlett."""
     if rec is None:
@@ -201,7 +206,7 @@ def calib(session, niveau_db, rec=None):
         input(f"Calibreur sur le micro, reglé sur {niveau_db:g} dB, allume. Entree pour enregistrer {CAL_DUREE_S:g} s... ")
         subprocess.run(["arecord", "-D", DEVICE, "-f", "S32_LE", "-r", str(FS), "-c", "2",
                         "-d", str(int(CAL_DUREE_S)), path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        rec, _ = read_wav_mono(path, channel=MIC_CHANNEL)
+        rec, _ = read_wav_mono(path, channel=entree - 1)
     try:
         c = calib_depuis_enregistrement(rec, niveau_db)
     except ValueError as e:
@@ -209,9 +214,14 @@ def calib(session, niveau_db, rec=None):
     c["date"] = datetime.datetime.now().isoformat(timespec="seconds")
     os.makedirs(os.path.join(OUT, session), exist_ok=True)
     p = calibration_path(session)
-    hist = json.load(open(p))["historique"] if os.path.exists(p) else []
+    c["entree"] = entree
+    old_ = json.load(open(p)) if os.path.exists(p) else {}
+    hist = old_.get("historique", [])
     hist.append(c)
-    json.dump({"actuelle": c, "historique": hist}, open(p, "w"), indent=1)
+    entrees = old_.get("entrees", {})
+    entrees[str(entree)] = c
+    actuelle = c if entree - 1 == MIC_CHANNEL else old_.get("actuelle", c)
+    json.dump({"actuelle": actuelle, "entrees": entrees, "historique": hist}, open(p, "w"), indent=1)
     print(f"Calibration {niveau_db:g} dB : lu {c['niveau_lu_dbfs']} dBFS, soit 0 dBFS RMS = {c['spl_a_0dbfs_rms']} dB SPL."
           " Valable tant que le gain du Scarlett ne bouge pas.")
     return c
@@ -449,6 +459,74 @@ def mesure(session, nom, volume_max):
         print("ATTENTION : niveau tres faible, micro mal place ou gain du Scarlett trop bas.")
 
 
+# ---------------------------------------------------------------- deux micros simultanes
+def deconv2(rec2):
+    """Deconvolue les deux entrees avec la MEME fenetre (debut commun) : la phase
+    relative woofer/event est conservee."""
+    irs = [deconv(rec2[:, c]) for c in (0, 1)]
+    a0 = int(WARMUP_S * FS)
+    pk = a0 + int(np.argmax(np.abs(irs[0][a0:a0 + int(1.5 * FS)]) + np.abs(irs[1][a0:a0 + int(1.5 * FS)])))
+    start = pk - int(PRE_MS / 1000 * FS)
+    return [fenetre(ir, start) for ir in irs]
+
+
+def role_micro(ir):
+    """Score 'event' : un event a un pic vers l'accord et peu d'aigu ; un woofer a un creux
+    a l'accord et du niveau jusqu'a quelques centaines de Hz."""
+    nf = 1 << 16
+    H = np.abs(np.fft.rfft(ir, nf)); f = np.fft.rfftfreq(nf, 1 / FS)
+    def lv(a, b):
+        s = (f >= a) & (f < b)
+        return 10 * np.log10(np.mean(H[s] ** 2) + 1e-30)
+    return max(lv(25, 45), lv(35, 60)) - lv(150, 400)
+
+
+def mesure2(session, cote, volume_max, woofer_entree=None, rec2=None, snap=None):
+    """Woofer et event mesures en meme temps (micro woofer + micro event sur les deux
+    entrees du Scarlett). Sauve 'woofer <cote>' et 'event <cote>' avec phase commune."""
+    if rec2 is None:
+        if not os.path.exists(wav_path(cote)):
+            sys.exit(f"{wav_path(cote)} absent : lancer d'abord  python3 event.py gen")
+        snap = snapshot()
+        if snap["volume"] > volume_max:
+            sys.exit(f"Volume CamillaDSP {snap['volume']} dB > {volume_max} dB : baisser le volume.")
+        controle_config(snap, cote, strict=False, accepter=True)
+        path = f"/tmp/event2_{session}_{cote}.wav"
+        record(path, cote)
+        import wave
+        with wave.open(path, "rb") as w:
+            raw = w.readframes(w.getnframes())
+        rec2 = np.frombuffer(raw, dtype="<i4").astype(np.float64).reshape(-1, 2) / 2147483648.0
+    pics = [20 * np.log10(np.max(np.abs(rec2[:, c])) + 1e-12) for c in (0, 1)]
+    irs = deconv2(rec2)
+    if woofer_entree is None:
+        sc = [role_micro(ir) for ir in irs]
+        woofer_entree = 1 if sc[0] < sc[1] else 2
+        print(f"Role des micros detecte : woofer sur l'entree {woofer_entree}, event sur l'entree "
+              f"{3 - woofer_entree} (indices {sc[0]:+.1f} / {sc[1]:+.1f} dB)")
+    os.makedirs(os.path.join(OUT, session), exist_ok=True)
+    out = {}
+    for typ, ent in (("woofer", woofer_entree), ("event", 3 - woofer_entree)):
+        cal = lire_calibration(session, ent) if snap is not None or rec2 is not None else None
+        pa = cal["pa_par_unite"] if cal else None
+        nom = f"{typ} {cote}"
+        np.savez_compressed(fichier(session, nom) + ".npz", ir=irs[ent - 1], fs=FS,
+                            phase_commune=True, pa=pa if pa else 0.0)
+        meta = {"nom": nom, "session": session, "date": datetime.datetime.now().isoformat(timespec="seconds"),
+                "entree": ent, "pic_micro_dbfs": round(float(pics[ent - 1]), 1),
+                "volume_db": (snap or {}).get("volume"), "deux_micros": True, "calibration": cal}
+        json.dump(meta, open(fichier(session, nom) + ".json", "w"))
+        out[typ] = meta
+        print(f"{nom} (entree {ent}) : pic {pics[ent - 1]:+.1f} dBFS"
+              + ("" if cal else " - pas de calibration de ce micro"))
+        if pics[ent - 1] > -3:
+            print(f"ATTENTION : entree {ent} proche de la saturation")
+    if not (out["woofer"]["calibration"] and out["event"]["calibration"]):
+        print("ATTENTION : sans calibration des DEUX micros (event.py calib <session> --niveau 94 --entree 1, "
+              "puis --entree 2), le rapport de niveau woofer/event depend de leurs sensibilites.")
+    return out
+
+
 def charger_session(session):
     mes = {}
     for p in sorted(glob.glob(os.path.join(OUT, session, "*.npz"))):
@@ -459,8 +537,12 @@ def charger_session(session):
         f = np.fft.rfftfreq(nf, 1 / fs)
         sel = (f >= 5) & (f <= 20000)
         nom = os.path.basename(p)[:-4].replace("_", " ")
-        # pas de phase : pas de repere de temps commun entre deux mesures (voir en-tete)
-        mes[nom] = dict(f=f[sel], spl=20 * np.log10(np.abs(H[sel]) + 1e-15), phase=None, notes="")
+        if "pa" in z.files and float(z["pa"]) > 0:
+            H = H * float(z["pa"])                     # micros calibres : niveaux en Pa
+        # phase seulement pour les mesures a deux micros (meme horloge, meme fenetre) ;
+        # sinon pas de repere de temps commun entre deux mesures (voir en-tete)
+        ph = np.degrees(np.angle(H[sel])) if ("phase_commune" in z.files and bool(z["phase_commune"])) else None
+        mes[nom] = dict(f=f[sel], spl=20 * np.log10(np.abs(H[sel]) + 1e-15), phase=ph, notes="")
     return mes
 
 
@@ -601,7 +683,7 @@ def verdict(s, pic):
 
 
 def niveaux(session, nom, volumes, volume_max, oui=False, enregistreur=None, calibration=None,
-            accepter_config=False):
+            accepter_config=False, entree=None, pause_s=0.0):
     """Mesure a volumes croissants, s'arrete au premier signe de limite, remet le volume."""
     m = NOM_RE.match(nom.strip())
     if not m or m.group(1).lower() == "bruit":
@@ -623,7 +705,8 @@ def niveaux(session, nom, volumes, volume_max, oui=False, enregistreur=None, cal
         if not oui and input("Taper oui pour lancer : ").strip().lower() != "oui":
             sys.exit("Annule.")
     os.makedirs(os.path.join(OUT, session), exist_ok=True)
-    cal = calibration if simu else lire_calibration(session)
+    canal = MIC_CHANNEL if entree is None else entree - 1
+    cal = calibration if simu else (lire_calibration(session, entree) if entree else lire_calibration(session))
     if cal is None:
         print("Pas de calibration : niveaux relatifs seulement (python3 event.py calib <session> --niveau 114).")
     if simu:
@@ -643,7 +726,7 @@ def niveaux(session, nom, volumes, volume_max, oui=False, enregistreur=None, cal
                     break
                 path = f"/tmp/event_niv_{v}.wav"
                 record(path, cote, fort=True)
-                rec, _ = read_wav_mono(path, channel=MIC_CHANNEL)
+                rec, _ = read_wav_mono(path, channel=canal)
             pic = float(20 * np.log10(np.max(np.abs(rec)) + 1e-12))
             f, H1, harm, lin = analyse_niveau(rec)
             r = indicateurs(f, H1, harm, v, ref)
@@ -671,6 +754,9 @@ def niveaux(session, nom, volumes, volume_max, oui=False, enregistreur=None, cal
                 print(f"ARRET au palier {v} dB : {raison}")
                 s["arret"] = raison
                 break
+            if pause_s and not simu:
+                set_volume(v0)                         # repos entre deux paliers
+                time.sleep(pause_s)
     except KeyboardInterrupt:
         print("Interrompu.")
     finally:
@@ -767,6 +853,34 @@ def selftest_calib():
     return ok and e < 0.2
 
 
+def selftest_deux_micros():
+    """Deux micros simultanes, latence aleatoire, sensibilites differentes (calibrees) :
+    la somme doit utiliser la phase mesuree et retrouver Fb et le -3 dB."""
+    global OUT
+    OUT = os.path.join("/tmp", "event_selftest2")
+    rng = np.random.default_rng(11)
+    s = sweep()
+    n = int((WARMUP_S + SWEEP_DUR + TAIL_S + 3) * FS)
+    irw, irp = _enceinte_simulee(36.0, 1 << 16)
+    lat = int(WARMUP_S * FS + rng.integers(int(0.05 * FS), int(0.6 * FS)))
+    rec2 = np.zeros((n, 2))
+    for c, h, sens in ((1, irw, 0.02), (0, irp, 0.05)):     # woofer sur l'entree 2, event sur l'entree 1
+        y = np.convolve(s, h[:int(0.8 * FS)])
+        rec2[lat:lat + len(y), c] = y[:n - lat] * sens
+    rec2 += 1e-6 * rng.standard_normal(rec2.shape)
+    os.makedirs(os.path.join(OUT, "simu2"), exist_ok=True)
+    json.dump({"actuelle": {}, "entrees": {"1": {"pa_par_unite": 1 / 0.05}, "2": {"pa_par_unite": 1 / 0.02}}},
+              open(calibration_path("simu2"), "w"))
+    out = mesure2("simu2", "G", -40, None, rec2=rec2, snap={"volume": -40})
+    res = analyse("simu2", ["--d-membrane", "330", "--d-event", "100"])["cotes"]["G"]
+    ok = (out["woofer"]["entree"] == 2 and abs(res["fb_creux_woofer_hz"] - 36.0) <= 0.5
+          and res.get("methode_somme", "").startswith("phase mesuree")
+          and abs(res["somme_f3_hz"] - 36.0) < 2.5)
+    print(f"selftest deux micros : role {out['woofer']['entree']}, Fb {res['fb_creux_woofer_hz']}, "
+          f"-3 dB {res['somme_f3_hz']}, {res.get('methode_somme')} {'OK' if ok else 'ECHEC'}")
+    return ok
+
+
 def selftest_config():
     cfg = {"filters": {"preamp": {"type": "Gain", "parameters": {"gain": -16.5}},
                        "limiter": {"type": "Limiter", "parameters": {"clip_limit": -0.5}},
@@ -827,6 +941,17 @@ if __name__ == "__main__":
         if len(args) < 2:
             sys.exit("Usage : python3 event.py mesure <session> \"woofer G\"")
         mesure(args[0], " ".join(args[1:]), vmax)
+    elif cmd == "mesure2":
+        args = sys.argv[2:]
+        vmax = VOLUME_MAX_DEFAUT
+        if "--volume-max" in args:
+            i = args.index("--volume-max"); vmax = float(args[i + 1]); del args[i:i + 2]
+        we = None
+        if "--woofer-entree" in args:
+            i = args.index("--woofer-entree"); we = int(args[i + 1]); del args[i:i + 2]
+        if len(args) < 2:
+            sys.exit("Usage : python3 event.py mesure2 <session> G [--woofer-entree 1|2]")
+        mesure2(args[0], args[1].upper(), vmax, we)
     elif cmd == "analyse":
         analyse(sys.argv[2], sys.argv[3:])
     elif cmd == "rose":
@@ -847,7 +972,10 @@ if __name__ == "__main__":
             sys.exit("--niveau 94 ou 114")
         if not args:
             sys.exit("Usage : python3 event.py calib <session> --niveau 94")
-        calib(args[0], niv)
+        ent = 1
+        if "--entree" in args:
+            i = args.index("--entree"); ent = int(args[i + 1]); del args[i:i + 2]
+        calib(args[0], niv, entree=ent)
     elif cmd == "liste":
         liste(sys.argv[2])
     elif cmd == "niveaux":
@@ -855,14 +983,21 @@ if __name__ == "__main__":
         vmax = VOLUME_MAX_FORT
         if "--volume-max" in args:
             i = args.index("--volume-max"); vmax = float(args[i + 1]); del args[i:i + 2]
+        ent = None
+        if "--entree" in args:
+            i = args.index("--entree"); ent = int(args[i + 1]); del args[i:i + 2]
+        pause = 0.0
+        if "--pause" in args:
+            i = args.index("--pause"); pause = float(args[i + 1]); del args[i:i + 2]
         oui = "--oui" in args
         acc = "--accepter-config" in args
         args = [x for x in args if x not in ("--oui", "--accepter-config")]
         if len(args) < 3:
             sys.exit('Usage : python3 event.py niveaux <session> "event G" -40 -34 -28 -22 -16')
-        niveaux(args[0], args[1], [float(x) for x in args[2:]], vmax, oui, accepter_config=acc)
+        niveaux(args[0], args[1], [float(x) for x in args[2:]], vmax, oui, accepter_config=acc,
+                entree=ent, pause_s=pause)
     elif cmd == "selftest":
-        ok0 = selftest_calib() and selftest_config()
+        ok0 = selftest_calib() and selftest_config() and selftest_deux_micros()
         ok2 = selftest_niveaux()
         ok1 = selftest()
         sys.exit(0 if ok0 and ok1 and ok2 else 1)

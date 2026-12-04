@@ -262,7 +262,24 @@ def analyser_cote(mes, cote, a, out):
     # Somme woofer + events (Keele : event mis a l'echelle par le rapport des rayons)
     if a.d_membrane and a.d_event:
         d_ev = a.d_event if not a.d_event2 else 2 * math.sqrt(a.d_event * a.d_event2 / math.pi)
+        if a.rayon_bords and a.bords_arrondis >= 1:
+            d_ev += 2 * a.rayon_bords                 # le micro voit la sortie evasee
         k = d_ev / a.d_membrane
+        # micros a distance de la facade : p(d)/p(0) = (sqrt(d2+a2) - d)/a (piston, basse frequence)
+        cw = ce = 1.0
+        if a.dist_micro_woofer:
+            rw = a.d_membrane / 2
+            cw = (math.hypot(a.dist_micro_woofer, rw) - a.dist_micro_woofer) / rw
+        if a.dist_micro_event:
+            re_ = d_ev / 2
+            ce = (math.hypot(a.dist_micro_event, re_) - a.dist_micro_event) / re_
+        k *= cw / ce
+        R['correction_distance_micros_db'] = {'woofer': round(20 * math.log10(cw), 2),
+                                              'event': round(20 * math.log10(ce), 2)}
+        if a.n_event > len(E_list):
+            k *= a.n_event / len(E_list)          # events non mesures supposes identiques
+            R['avertissements'].append('%d event(s) mesure(s) sur %d : les autres sont supposes identiques'
+                                       % (len(E_list), a.n_event))
         R['echelle_event_db'] = round(20 * math.log10(k), 2)
     else:
         k = None
@@ -372,6 +389,8 @@ def main(argv=None, mes=None):
     ap.add_argument('--remplissage', choices=list(REMPLISSAGE), default='aucun',
                     help='rembourrage : aucun, parois (parois garnies), partiel, plein')
     ap.add_argument('--dist-mousse', type=float, help="distance rembourrage - entree interieure de l'event (mm)")
+    ap.add_argument('--dist-micro-woofer', type=float, help='distance micro - facade du woofer (mm)')
+    ap.add_argument('--dist-micro-event', type=float, help="distance micro - sortie de l'event (mm)")
     ap.add_argument('--terminaisons', choices=['2bords', '1bord', 'libre'], default='1bord',
                     help="extremites de l'event : 2 bords colles a un panneau, 1 seul, ou aucun")
     ap.add_argument('--phase-minimale', action='store_true', help='ignorer la phase mesuree')
@@ -387,7 +406,12 @@ def main(argv=None, mes=None):
         d_eq = a.d_event / 1000 if not a.d_event2 else 2 * math.sqrt(a.d_event * a.d_event2 * 1e-6 / math.pi)
         r_b = (a.rayon_bords or 0) / 1000 if a.bords_arrondis >= 1 else 0.0
         # le micro est a la sortie exterieure ; l'arrondi est suppose de ce cote s'il y en a un
-        res['geometrie'] = {'rayon_gorge_m': d_eq / 2, 'rayon_sortie_m': d_eq / 2 + r_b, 'n_event': a.n_event}
+        am = d_eq / 2 + r_b
+        ce = 1.0
+        if a.dist_micro_event:
+            ce = (math.hypot(a.dist_micro_event / 1000, am) - a.dist_micro_event / 1000) / am
+        res['geometrie'] = {'rayon_gorge_m': d_eq / 2, 'rayon_sortie_m': am, 'n_event': a.n_event,
+                            'correction_micro_event': ce}
     for cote in 'GD':
         r = analyser_cote(mes, cote, a, a.out)
         if r: res['cotes'][cote] = r

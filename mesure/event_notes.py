@@ -62,7 +62,7 @@ def vitesse_air(palier, geo):
     best = 0.0
     for fc, spl in zip(palier["_centres"], palier["spl_crete_db"]):
         if 20 <= fc <= 150:
-            p = 20e-6 * 10 ** (spl / 20)
+            p = 20e-6 * 10 ** (spl / 20) / geo.get("correction_micro_event", 1.0)
             u = p / (RHO * 2 * math.pi * fc * am) * (am / a0) ** 2
             best = max(best, u)
     return best

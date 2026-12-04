@@ -121,6 +121,19 @@ cible, niveau max propre (compression < 1 dB et H3 < 3 %). Note globale ponderee
   commencer). Comme la norme cinema : 85 dB de bruit rose = 105 dB de crete.
   La crete du sweep des paliers est 16,9 dB au-dessus du bruit rose.
 
+Deux micros en meme temps (un a l'event, un au woofer, sur les deux entrees du Scarlett) :
+
+    python3 event.py calib 2026-12-04 --niveau 94 --entree 1   # calibrer CHAQUE micro
+    python3 event.py calib 2026-12-04 --niveau 94 --entree 2
+    python3 event.py mesure2 2026-12-04 G                      # role des micros detecte tout seul
+    python3 event.py niveaux 2026-12-04 "event G" -40 -34 -28 --entree 1 --pause 60
+    python3 event.py analyse 2026-12-04 ... --dist-micro-woofer 40 --dist-micro-event 20
+
+- Meme horloge et meme fenetre : la vraie phase woofer/event est gardee (plus de phase
+  minimale). Les niveaux sont ramenes en Pa avec la calibration de chaque micro.
+- `--dist-micro-*` corrige la baisse de pression avec la distance (piston, grave).
+- Si un seul des events est mesure, `--n-event 2` suppose l'autre identique.
+
 Calibreur de micro (1 kHz, 94 ou 114 dB) : niveaux absolus en dB SPL.
 
     python3 event.py calib 2026-11-28 --niveau 94    # gain normal, avant les mesures
