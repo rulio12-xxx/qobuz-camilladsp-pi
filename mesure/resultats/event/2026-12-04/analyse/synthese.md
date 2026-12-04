@@ -76,10 +76,7 @@ Au palier 0 dB, le plus fort permis par la config actuelle (-22,5 dB effectifs),
 - Le micro de l'évent capte aussi le woofer au-dessus d'environ 60 Hz : la somme calculée surestime le haut du grave. Sur la courbe, le -3 dB réel du système est vers 45 Hz et le -6 dB vers 39 Hz. Le « f3 89 Hz » du tableau est un artefact.
 
 ## Rembourrage (info du 04/12)
-Une seule mousse, en bas ; toutes les autres ont été retirées.
-- Le mode vertical à 212 Hz (haut-bas) n'est presque pas amorti : c'est cohérent avec son pic de +11,5 dB. Le remettre en mousse en haut **et** en bas, ou au milieu de la hauteur, est la première action à tester.
-- Si les résonances « réapparaissent » depuis qu'on a retiré les mousses, c'est la même cause.
-- Avec si peu de rembourrage, il ne peut pas expliquer l'accord bas (48,5 Hz contre 66 Hz en théorie). L'écart vient plutôt de la longueur acoustique réelle de ces évents très évasés et très proches l'un de l'autre et des parois. Les modèles simples la sous-estiment (Salvatti, Devantier et Button, AES 2002). Le test d'un évent bouché permettra de trancher.
+Toutes les mesures du matin et de 13 h ont été faites avec **toutes les mousses** en place. Vers 13 h 50, Rulio12 les a retirées, sauf une en bas. La série 2026-12-04c sert de comparaison avant/après (mode à 212 Hz, accord).
 
 ## À faire au retour
 1. ~~Calibrer les deux micros~~ : fait à 13 h 47.
