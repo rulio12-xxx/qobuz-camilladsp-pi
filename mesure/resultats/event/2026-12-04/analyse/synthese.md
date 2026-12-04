@@ -121,7 +121,15 @@ Variante camilladsp-fichiers-ext.yml : Lowshelf 40 Hz +4 dB (slope 6) puis passe
 - Excursion inchangée (0,13 mm à 20 Hz au volume 0 dB).
 - Version plus franche proposée : plateau à 55 Hz, +6 dB, et passe-haut à 18 Hz d'ordre 4. On peut attendre environ +3 à +5 dB entre 25 et 40 Hz, à vérifier par la mesure.
 
-## Reste à faire
+## Sans flare interne (2026-12-04i, 14 h 35)
+- L'accord est quasi identique (creux du woofer à 48,4 Hz contre 48,0 ; pic de l'évent à 53,3 contre 53,1 Hz). Le mode à 212 Hz ne change pas (-0,4 dB par rapport au pic d'accord).
+- Somme : environ **1 dB de moins entre 25 et 45 Hz** sans le flare interne.
+- À 0 dB de volume, la réponse est identique à -20 dB à ±0,3 dB : pas de compression à ce niveau, même sans flare.
+- Conseil : remettre le flare interne. Il ne coûte rien, il donne un léger plus dans le grave, et il protège contre le souffle à fort niveau (Salvatti et al. 2002).
+
+## Réserve sur les tests d'évents bouchés
+Les bouchons n'étaient sans doute pas étanches. Avec les deux évents bouchés, le woofer garde un creux de 18 dB vers 46 Hz, alors qu'une caisse vraiment close n'en aurait pas. Les chiffres « clos » de 04g sont donc pessimistes, et ceux de 04f ne correspondent pas exactement à un seul évent. La conclusion pratique tient toujours (garder les deux évents), mais il faudrait un bouchage étanche (carton et ruban adhésif, ou bouchon serré) pour des chiffres exacts.
+
 1. Mesure au sonomètre du bruit rose à la place d'écoute (event.py rose G --mesure), pour les notes au niveau cible.
 2. Épaissir l'absorbant à mi-hauteur (5 à 10 cm de laine), viser 212 Hz à -10 dB sous le pic d'accord.
 3. Variante DSP plus franche, à mesurer puis à écouter ; si elle est retenue, la porter dans la config Qobuz.
