@@ -78,6 +78,20 @@ Au palier 0 dB, le plus fort permis par la config actuelle (-22,5 dB effectifs),
 ## Rembourrage (info du 04/12)
 Toutes les mesures du matin et de 13 h ont été faites avec **toutes les mousses** en place. Vers 13 h 50, Rulio12 les a retirées, sauf une en bas. La série 2026-12-04c sert de comparaison avant/après (mode à 212 Hz, accord).
 
+Résultat avant/après, niveaux calibrés et ramenés à 0 dB de volume, au micro de l'évent :
+
+| | Toutes les mousses (matin) | Une seule mousse en bas (14 h) |
+| --- | --- | --- |
+| Pic d'accord de l'évent | 53,2 Hz, 115,6 dB | 53,0 Hz, 114,7 dB |
+| Mode à 212 Hz, par rapport au pic d'accord | +1,3 dB (saillie 8,5 dB) | **+5,7 dB (saillie 13,2 dB)** |
+| Mode à 459 Hz | -15,7 dB | -15,7 dB |
+| Mode à 525 Hz | -15,5 dB | -15,5 dB |
+| Résonance du tube vers 1,5 kHz | -18,5 dB | -21,8 dB |
+
+- **Les mousses amortissaient le mode à 212 Hz d'environ 4,5 dB.** Sans elles, il dépasse le pic d'accord de près de 6 dB à la sortie de l'évent : ce mode est la résonance qu'on entend.
+- L'accord ne bouge pas : le rembourrage n'est pas la cause de l'accord bas.
+- Conseil : remettre les mousses, et en ajouter là où le mode vertical est le plus fort, c'est-à-dire sur les faces haute et basse (ventres de pression) ; ou mettre une couche de laine épaisse à mi-hauteur, là où la vitesse de l'air est maximale. Puis remesurer : le but est que le pic à 212 Hz descende sous le pic d'accord, à -10 dB ou moins.
+
 ## À faire au retour
 1. ~~Calibrer les deux micros~~ : fait à 13 h 47.
 1b. Mesure au sonomètre du bruit rose à la place d'écoute (event.py rose G --mesure), pour les notes au niveau cible.
