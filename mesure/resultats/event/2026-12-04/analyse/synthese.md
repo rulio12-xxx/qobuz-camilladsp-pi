@@ -144,7 +144,16 @@ Variante camilladsp-fichiers-ext.yml : Lowshelf 40 Hz +4 dB (slope 6) puis passe
 - Réponse du woofer et pic de l'évent mesuré : identiques à ±0,5 dB. Le mode à 212 Hz ne change pas. Pas de compression à 0 dB.
 - Le micro n'étant pas sur l'évent imprimé, sa contribution propre n'est pas mesurée. Les cotes de l'évent imprimé sont introuvables (ni dans le dépôt, ni sur le Pi, ni sur le PC).
 
-## Réserve sur les tests d'évents bouchés
+## Variante DSP ext2 (2026-12-04l, 14 h 50), évents d'origine avec flares
+Filtres : Peaking 30 Hz +6 dB Q 1,5, puis passe-haut Butterworth 18 Hz d'ordre 4 (camilladsp-fichiers-ext2.yml et camilladsp-qobuz-ext2.yml).
+
+| Hz | 15 | 20 | 25 | 30 | 35 | 40 | 45 | 50 | 60 | 80 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Écart mesuré ext2 − origine (dB) | -4,8 | +1,2 | +4,7 | +6,1 | +5,0 | +3,5 | +2,4 | +1,9 | +1,2 | +0,6 |
+
+- Conforme au calcul à 0,3 dB près. Le -3 dB du grave descend d'environ 36 à 31 Hz, et le 80-150 Hz reste quasi inchangé.
+- Excursion maximale entre 18 et 45 Hz au volume 0 dB : 0,26 mm, contre 0,18 mm sans correction (Xmax 7 mm).
+
 Les bouchons n'étaient sans doute pas étanches. Avec les deux évents bouchés, le woofer garde un creux de 18 dB vers 46 Hz, alors qu'une caisse vraiment close n'en aurait pas. Les chiffres « clos » de 04g sont donc pessimistes, et ceux de 04f ne correspondent pas exactement à un seul évent. La conclusion pratique tient toujours (garder les deux évents), mais il faudrait un bouchage étanche (carton et ruban adhésif, ou bouchon serré) pour des chiffres exacts.
 
 ## Reste à faire
