@@ -1,0 +1,5 @@
+-rw-rw-r-- 1 rulio12 rulio12 1058 Nov 26 21:31 camilladsp-fichiers.yml.avant-ext2-2026-12-04
+-rw-rw-r-- 1 rulio12 rulio12 1058 Nov 26 21:31 camilladsp-fichiers.yml.avant-tube.avant-ext2-2026-12-04
+-rw-rw-r-- 1 rulio12 rulio12 1053 Nov 26 21:31 camilladsp-qobuz.yml.avant-ext2-2026-12-04
+-rw-rw-r-- 1 rulio12 rulio12 1053 Nov 26 21:31 camilladsp-qobuz.yml.avant-tube.avant-ext2-2026-12-04
+-rw-rw-r-- 1 rulio12 rulio12 1053 Nov 26 21:31 camilladsp.yml.avant-ext2-2026-12-04
