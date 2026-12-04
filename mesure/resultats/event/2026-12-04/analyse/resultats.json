@@ -1,5 +1,21 @@
 {
-  "theorie": null,
+  "theorie": {
+    "fb_theorique_hz": 58.4,
+    "longueur_effective_mm": 136,
+    "longueur_totale_mm": 70,
+    "rayon_bords_mm": 0,
+    "bords_arrondis": 0,
+    "surface_event_cm2": 127.2,
+    "volume_net_l": 81.8,
+    "remplissage": "aucun",
+    "volume_apparent_l": 81.8,
+    "resonances_tuyau_prevues_hz": [
+      1264,
+      2528,
+      3791
+    ],
+    "avertissements": []
+  },
   "cotes": {
     "G": {
       "cote": "G",
@@ -10,58 +26,85 @@
         "event G"
       ],
       "avertissements": [
-        "Diametres non fournis : somme non calculee (donner --d-membrane et --d-event)",
-        "Event moins de 10 dB au-dessus du bruit entre 15 et 873 Hz"
+        "1 event(s) mesure(s) sur 2 : les autres sont supposes identiques",
+        "Event moins de 10 dB au-dessus du bruit entre 19 et 30 Hz"
       ],
       "fb_creux_woofer_hz": 48.5,
-      "profondeur_creux_db": 23.5,
-      "pic_event_hz": 53.3,
-      "ecart_pic_event_creux_woofer_hz": 4.9,
+      "profondeur_creux_db": 24.0,
+      "pic_event_hz": 52.9,
+      "ecart_pic_event_creux_woofer_hz": 4.4,
       "bande_event_3db_hz": [
-        45.2,
-        71.3
+        45.6,
+        80.0
       ],
       "bande_event_6db_hz": [
         37.2,
-        102.3
+        103.0
       ],
       "resonances_tuyau": [
         {
           "f_hz": 212,
-          "hauteur_db": 11.4,
-          "niveau_vs_pic_accord_db": 0.9
+          "hauteur_db": 11.5,
+          "niveau_vs_pic_accord_db": 1.0,
+          "vs_woofer_db": 1.6
         },
         {
           "f_hz": 459,
-          "hauteur_db": 4.5,
-          "niveau_vs_pic_accord_db": -17.2
+          "hauteur_db": 4.4,
+          "niveau_vs_pic_accord_db": -17.3,
+          "vs_woofer_db": -10.4
         },
         {
           "f_hz": 527,
-          "hauteur_db": 7.1,
-          "niveau_vs_pic_accord_db": -16.4
+          "hauteur_db": 7.2,
+          "niveau_vs_pic_accord_db": -16.4,
+          "vs_woofer_db": -1.4
         },
         {
           "f_hz": 750,
-          "hauteur_db": 5.0,
-          "niveau_vs_pic_accord_db": -24.5
+          "hauteur_db": 4.1,
+          "niveau_vs_pic_accord_db": -25.1,
+          "vs_woofer_db": -7.6
         },
         {
           "f_hz": 966,
-          "hauteur_db": 6.0,
-          "niveau_vs_pic_accord_db": -25.4
+          "hauteur_db": 5.5,
+          "niveau_vs_pic_accord_db": -25.8,
+          "vs_woofer_db": -2.7
         },
         {
           "f_hz": 1318,
-          "hauteur_db": 7.2,
-          "niveau_vs_pic_accord_db": -23.6
+          "hauteur_db": 7.0,
+          "niveau_vs_pic_accord_db": -24.0,
+          "vs_woofer_db": 7.1
         },
         {
           "f_hz": 1522,
-          "hauteur_db": 7.6,
-          "niveau_vs_pic_accord_db": -24.9
+          "hauteur_db": 8.5,
+          "niveau_vs_pic_accord_db": -24.8,
+          "vs_woofer_db": 0.1
         }
-      ]
+      ],
+      "correction_distance_micros_db": {
+        "woofer": -2.09,
+        "event": -3.74
+      },
+      "echelle_event_db": -3.61,
+      "methode_somme": "phase mesuree (reference de temps commune)",
+      "somme_f3_hz": 106.8,
+      "somme_f6_hz": 61.7,
+      "somme_f10_hz": 46.2,
+      "pente_sous_accord_db_oct": 19.0,
+      "bosse_max_somme_db": 1.8,
+      "retard_groupe_max_ms": 80.6,
+      "retard_groupe_max_a_hz": 20.7,
+      "retard_groupe_a_fb_ms": 11.9
     }
+  },
+  "geometrie": {
+    "rayon_gorge_m": 0.045,
+    "rayon_sortie_m": 0.045,
+    "n_event": 2,
+    "correction_micro_event": 0.6498730890884561
   }
 }

@@ -9,36 +9,36 @@
       "note": null
      },
      "extension_f3_hz": {
-      "valeur": null,
-      "note": null
+      "valeur": 106.8,
+      "note": 0.0
      },
      "bosse_somme_db": {
-      "valeur": null,
-      "note": null
+      "valeur": 1.8,
+      "note": 7.3
      },
      "retard_groupe_cycles": {
-      "valeur": null,
-      "note": null
+      "valeur": 1.67,
+      "note": 3.3
      },
      "resonance_tuyau_db": {
-      "valeur": null,
-      "note": null
+      "valeur": 7.1,
+      "note": 0.0
      },
      "forme_GD_db": {
       "valeur": null,
       "note": null
      },
      "compression_db": {
-      "valeur": null,
-      "note": null
+      "valeur": 5.23,
+      "note": 0.0
      },
      "h3_pct": {
-      "valeur": null,
-      "note": null
+      "valeur": 0.0,
+      "note": 10.0
      },
      "h2_pct": {
-      "valeur": null,
-      "note": null
+      "valeur": 0.0,
+      "note": 10.0
      },
      "niveau_max_propre_db": {
       "valeur": null,
@@ -49,9 +49,9 @@
       "note": null
      }
     },
-    "note_globale": null,
-    "criteres_notes": "0/11",
-    "remarque_niveau": "pas de paliers de niveau (event.py niveaux)"
+    "note_globale": 4.1,
+    "criteres_notes": "7/11",
+    "remarque_niveau": "niveau non calibre : juge au palier le plus fort (-50.5 dB CamillaDSP)"
    }
   }
  },
@@ -65,36 +65,36 @@
       "note": null
      },
      "extension_f3_hz": {
-      "valeur": null,
-      "note": null
+      "valeur": 106.8,
+      "note": 0.0
      },
      "bosse_somme_db": {
-      "valeur": null,
-      "note": null
+      "valeur": 1.8,
+      "note": 10.0
      },
      "retard_groupe_cycles": {
-      "valeur": null,
-      "note": null
+      "valeur": 1.67,
+      "note": 8.9
      },
      "resonance_tuyau_db": {
-      "valeur": null,
-      "note": null
+      "valeur": 7.1,
+      "note": 0.0
      },
      "forme_GD_db": {
       "valeur": null,
       "note": null
      },
      "compression_db": {
-      "valeur": null,
-      "note": null
+      "valeur": 5.23,
+      "note": 0.0
      },
      "h3_pct": {
-      "valeur": null,
-      "note": null
+      "valeur": 0.0,
+      "note": 10.0
      },
      "h2_pct": {
-      "valeur": null,
-      "note": null
+      "valeur": 0.0,
+      "note": 10.0
      },
      "niveau_max_propre_db": {
       "valeur": null,
@@ -105,9 +105,9 @@
       "note": null
      }
     },
-    "note_globale": null,
-    "criteres_notes": "0/11",
-    "remarque_niveau": "pas de paliers de niveau (event.py niveaux)"
+    "note_globale": 5.2,
+    "criteres_notes": "7/11",
+    "remarque_niveau": "niveau non calibre : juge au palier le plus fort (-50.5 dB CamillaDSP)"
    }
   }
  }
