@@ -1,0 +1,114 @@
+{
+ "audiophile": {
+  "spl_cible_db": 105,
+  "cotes": {
+   "D": {
+    "criteres": {
+     "accord_GD_hz": {
+      "valeur": null,
+      "note": null
+     },
+     "extension_f3_hz": {
+      "valeur": 82.9,
+      "note": 0.0
+     },
+     "bosse_somme_db": {
+      "valeur": 3.1,
+      "note": 3.0
+     },
+     "retard_groupe_cycles": {
+      "valeur": 1.28,
+      "note": 7.2
+     },
+     "resonance_tuyau_db": {
+      "valeur": 7.3,
+      "note": 0.0
+     },
+     "forme_GD_db": {
+      "valeur": null,
+      "note": null
+     },
+     "compression_db": {
+      "valeur": null,
+      "note": null
+     },
+     "h3_pct": {
+      "valeur": null,
+      "note": null
+     },
+     "h2_pct": {
+      "valeur": null,
+      "note": null
+     },
+     "niveau_max_propre_db": {
+      "valeur": null,
+      "note": null
+     },
+     "vitesse_air_ms": {
+      "valeur": null,
+      "note": null
+     }
+    },
+    "note_globale": 2.5,
+    "criteres_notes": "4/11",
+    "remarque_niveau": "pas de paliers de niveau (event.py niveaux)"
+   }
+  }
+ },
+ "pro": {
+  "spl_cible_db": 115,
+  "cotes": {
+   "D": {
+    "criteres": {
+     "accord_GD_hz": {
+      "valeur": null,
+      "note": null
+     },
+     "extension_f3_hz": {
+      "valeur": 82.9,
+      "note": 0.0
+     },
+     "bosse_somme_db": {
+      "valeur": 3.1,
+      "note": 7.2
+     },
+     "retard_groupe_cycles": {
+      "valeur": 1.28,
+      "note": 10.0
+     },
+     "resonance_tuyau_db": {
+      "valeur": 7.3,
+      "note": 0.0
+     },
+     "forme_GD_db": {
+      "valeur": null,
+      "note": null
+     },
+     "compression_db": {
+      "valeur": null,
+      "note": null
+     },
+     "h3_pct": {
+      "valeur": null,
+      "note": null
+     },
+     "h2_pct": {
+      "valeur": null,
+      "note": null
+     },
+     "niveau_max_propre_db": {
+      "valeur": null,
+      "note": null
+     },
+     "vitesse_air_ms": {
+      "valeur": null,
+      "note": null
+     }
+    },
+    "note_globale": 4.3,
+    "criteres_notes": "4/11",
+    "remarque_niveau": "pas de paliers de niveau (event.py niveaux)"
+   }
+  }
+ }
+}
