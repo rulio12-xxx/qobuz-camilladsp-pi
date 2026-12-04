@@ -48,9 +48,18 @@ Deux notes sont fausses tant que les micros ne sont pas calibrés :
 - l'extension (-3 dB à 105 Hz), car elle dépend du rapport des sensibilités des micros ;
 - la résonance vs woofer, car au-dessus de 300 Hz le woofer en champ proche ne sert plus de référence.
 
+## Complément de 13 h : jusqu'à 0 dB, gain du Scarlett baissé d'environ 9 dB (session 2026-12-04b, ca278b4)
+- Aucun arrêt jusqu'à 0 dB de volume CamillaDSP, soit -22,5 dB effectifs. Pic des micros à -9,5 dBFS au plus fort.
+- **Compression : aucune.** Le niveau suit le volume dB pour dB. Les écarts constants à 25 Hz (-0,2 dB sur l'évent, -1,65 dB sur le woofer) ne grandissent pas avec le niveau : c'est le palier de référence qui est trop près du bruit.
+- **Accord stable** : creux du woofer et pic de l'évent (53,2 → 53,5 Hz) identiques de -28 à 0 dB.
+- **Mode à 212 Hz** : de +1,4 à +1,1 dB par rapport au pic d'accord, quasi constant, donc linéaire.
+- **H3** : 0,75 % au plus. **H2 du woofer à 142 Hz** : 3,2 % à 0 dB, proportionnel au niveau. C'est le moteur.
+- Valeurs isolées et sans suite : H2 à 15,9 % à 25 Hz sur le woofer à -20 dB, H3 à 2,3 % sur l'évent à -40 dB. Elles retombent au palier suivant : c'est du bruit.
+- Conclusion : au niveau d'écoute maximum que permet la config actuelle, l'évent ne souffle pas, ne comprime pas et ne glisse pas d'accord.
+
 ## À faire au retour
 1. Calibrer les deux micros au calibrateur 94 dB : `event.py calib 2026-12-04 --niveau 94 --entree 1`, puis `--entree 2`. On obtiendra ainsi le SPL, la vitesse de l'air, le rapport évent/woofer et des notes justes.
-2. Baisser le gain du Scarlett d'environ 10 dB, surtout sur l'entrée 2, puis refaire les paliers -10 → 0 dB. Les micros saturaient à -2 dB, avant toute limite de l'enceinte.
+2. ~~Baisser le gain du Scarlett et refaire les paliers~~ : fait à 13 h (2026-12-04b).
 3. Test d'un évent bouché par un coussin serré. Si l'accord descend vers 35 Hz, les deux évents travaillent bien.
 4. Dire où se trouve le rembourrage et en quelle quantité.
 5. Même série sur l'enceinte droite.
