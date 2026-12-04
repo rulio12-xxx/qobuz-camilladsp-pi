@@ -68,9 +68,7 @@ filters:
       q: 0.6
 pipeline:
 - type: Filter
-  channels:
-  - 0
-  - 1
+  channels: [0, 1]
   names:
   - preamp
   - ext2_bump
