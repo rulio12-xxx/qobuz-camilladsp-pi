@@ -109,11 +109,22 @@ Résultat avant/après, niveaux calibrés et ramenés à 0 dB de volume, au micr
 - **Deux évents bouchés (2026-12-04g, caisse close)** : -12,6 dB à 40 Hz, -12,4 à 50 Hz, -5,7 à 80 Hz, -3,6 à 100 Hz, toujours par rapport au woofer seul à 150-200 Hz. Le bass-reflex à deux évents donne **10 à 16 dB de plus entre 30 et 55 Hz**. Ce 15" pro, avec son Qts bas, est fait pour le bass-reflex : en clos, il faudrait plus de 12 dB de correction DSP.
 - Pour plus d'extension, le plus efficace est une remontée douce à la DSP entre 25 et 40 Hz, avec un passe-haut vers 20 Hz pour protéger le woofer sous l'accord. La marge est énorme : 0,14 mm d'excursion à 20 Hz au volume 0 dB, pour un Xmax de 7 mm.
 
-1. ~~Calibrer les deux micros~~ : fait à 13 h 47.
-1b. Mesure au sonomètre du bruit rose à la place d'écoute (event.py rose G --mesure), pour les notes au niveau cible.
-1c. (ancien) Calibrer les deux micros au calibrateur 94 dB : `event.py calib 2026-12-04 --niveau 94 --entree 1`, puis `--entree 2`. On obtiendra ainsi le SPL, la vitesse de l'air, le rapport évent/woofer et des notes justes.
-2. ~~Baisser le gain du Scarlett et refaire les paliers~~ : fait à 13 h (2026-12-04b).
-3. Test d'un évent bouché par un coussin serré. Si l'accord descend vers 35 Hz, les deux évents travaillent bien.
-4. ~~Rembourrage~~ : une seule mousse, en bas.
-5. Même série sur l'enceinte droite.
-6. Essai d'un absorbant haut et bas contre le mode à 212 Hz, puis remesure.
+
+## Variante DSP d'extension (2026-12-04h, 14 h 30)
+Variante camilladsp-fichiers-ext.yml : Lowshelf 40 Hz +4 dB (slope 6) puis passe-haut Butterworth 20 Hz d'ordre 4. Mesurée à -20 dB, puis l'original a été rechargé.
+
+| Hz | 15 | 20 | 25 | 30 | 35 | 40 | 50 | 80 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Écart variante − origine (dB) | -7,7 | -1,0 | +1,1 | +1,0 | +1,1 | +1,2 | +0,8 | +0,4 |
+
+- Effet trop discret : environ +1 dB entre 25 et 40 Hz, car le plateau centré à 40 Hz n'atteint ses +4 dB que bien plus bas, là où le passe-haut coupe. Le passe-haut fait bien son travail sous 20 Hz.
+- Excursion inchangée (0,13 mm à 20 Hz au volume 0 dB).
+- Version plus franche proposée : plateau à 55 Hz, +6 dB, et passe-haut à 18 Hz d'ordre 4. On peut attendre environ +3 à +5 dB entre 25 et 40 Hz, à vérifier par la mesure.
+
+## Reste à faire
+1. Mesure au sonomètre du bruit rose à la place d'écoute (event.py rose G --mesure), pour les notes au niveau cible.
+2. Épaissir l'absorbant à mi-hauteur (5 à 10 cm de laine), viser 212 Hz à -10 dB sous le pic d'accord.
+3. Variante DSP plus franche, à mesurer puis à écouter ; si elle est retenue, la porter dans la config Qobuz.
+4. Même série sur l'enceinte droite.
+
+Fait : calibration des micros (13 h 47), paliers jusqu'à 0 dB (2026-12-04b), rembourrage (une mousse en bas, puis mi-hauteur), tests d'un et de deux évents bouchés.
