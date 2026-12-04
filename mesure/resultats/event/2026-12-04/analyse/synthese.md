@@ -154,6 +154,19 @@ Filtres : Peaking 30 Hz +6 dB Q 1,5, puis passe-haut Butterworth 18 Hz d'ordre 4
 - Conforme au calcul à 0,3 dB près. Le -3 dB du grave descend d'environ 36 à 31 Hz, et le 80-150 Hz reste quasi inchangé.
 - Excursion maximale entre 18 et 45 Hz au volume 0 dB : 0,26 mm, contre 0,18 mm sans correction (Xmax 7 mm).
 
+## Enceinte droite (2026-12-04m, 15 h 05), sans correction
+- Accord : 51,1 Hz (creux du woofer), contre 48,3 à gauche ; pic de l'évent à 55,2 Hz, contre 53,2. Les deux indices bougent ensemble : l'écart de 3 Hz est réel. Le creux du woofer ne dépend pas de la position du micro.
+- Somme (dB, rapportée au woofer à 150-200 Hz) :
+
+| Hz | 20 | 25 | 30 | 35 | 40 | 45 | 50 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Gauche | -18,4 | -13,2 | -9,6 | -4,2 | +1,0 | +0,3 | +3,8 |
+| Droite | -18,6 | -14,2 | -10,0 | -5,0 | +0,4 | -0,9 | +0,5 |
+
+- Sous 40 Hz, les deux enceintes sont à 1 dB près : **la même correction ext2 convient aux deux.** Entre 45 et 55 Hz, la droite a 1 à 3 dB de moins (accord plus haut, ou micro moins bien centré sur l'évent).
+- Mode à 212 Hz : -2,7 dB par rapport au pic d'accord à droite, contre 0,0 à gauche.
+
+## Réserve sur les tests d'évents bouchés
 Les bouchons n'étaient sans doute pas étanches. Avec les deux évents bouchés, le woofer garde un creux de 18 dB vers 46 Hz, alors qu'une caisse vraiment close n'en aurait pas. Les chiffres « clos » de 04g sont donc pessimistes, et ceux de 04f ne correspondent pas exactement à un seul évent. La conclusion pratique tient toujours (garder les deux évents), mais il faudrait un bouchage étanche (carton et ruban adhésif, ou bouchon serré) pour des chiffres exacts.
 
 ## Reste à faire
