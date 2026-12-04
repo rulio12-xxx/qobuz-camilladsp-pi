@@ -1,0 +1,65 @@
+title: fichiers - VARIANTE extension grave (test 04/12, ext_shelf +4 dB 40 Hz, ext_hp
+  20 Hz o4)
+description: Copie de camilladsp-fichiers.yml + ext_shelf (Lowshelf 40 Hz +4 dB slope
+  6) et ext_hp (Butterworth HP 20 Hz ordre 4). Test du 04/12/2026, original intact.
+devices:
+  samplerate: 44100
+  chunksize: 2048
+  queuelimit: 4
+  silence_threshold: -80
+  silence_timeout: 200
+  enable_rate_adjust: true
+  capture_samplerate: 44100
+  capture:
+    type: Alsa
+    channels: 2
+    device: hw:10,1,1
+    format: F32_LE
+  playback:
+    type: Alsa
+    channels: 2
+    device: hw:CARD=II,DEV=0
+    format: S32_LE
+filters:
+  preamp:
+    type: Gain
+    description: niveau fixe, regle pour ne pas monter le volume par rapport a avant
+      le 26/11
+    parameters:
+      gain: -22.5
+  loud_bass:
+    type: Biquad
+    parameters:
+      type: Peaking
+      freq: 80
+      gain: 0.0
+      q: 4.0
+  loud_treble:
+    type: Biquad
+    parameters:
+      type: Peaking
+      freq: 3500
+      gain: 0.0
+      q: 1.2
+  ext_shelf:
+    type: Biquad
+    parameters:
+      type: Lowshelf
+      freq: 40
+      gain: 4.0
+      slope: 6
+  ext_hp:
+    type: BiquadCombo
+    parameters:
+      type: ButterworthHighpass
+      freq: 20
+      order: 4
+pipeline:
+- type: Filter
+  channels:
+  - 0
+  - 1
+  names:
+  - preamp
+  - ext_shelf
+  - ext_hp
