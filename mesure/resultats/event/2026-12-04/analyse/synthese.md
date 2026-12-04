@@ -139,8 +139,15 @@ Variante camilladsp-fichiers-ext.yml : Lowshelf 40 Hz +4 dB (slope 6) puis passe
 - Pas de compression à 0 dB, même sans flare. Le pic à 212 Hz ne change pas.
 - **Conclusion : remettre les deux flares internes.**
 
+## Évent imprimé en 3D sur l'évent sans micro (2026-12-04k, 14 h 45)
+- Accord (creux du woofer) : 47,9 Hz, contre 48,8 Hz en 04j et 48,3 Hz en 04e. Il redescend un peu.
+- Réponse du woofer et pic de l'évent mesuré : identiques à ±0,5 dB. Le mode à 212 Hz ne change pas. Pas de compression à 0 dB.
+- Le micro n'étant pas sur l'évent imprimé, sa contribution propre n'est pas mesurée. Les cotes de l'évent imprimé sont introuvables (ni dans le dépôt, ni sur le Pi, ni sur le PC).
+
+## Réserve sur les tests d'évents bouchés
 Les bouchons n'étaient sans doute pas étanches. Avec les deux évents bouchés, le woofer garde un creux de 18 dB vers 46 Hz, alors qu'une caisse vraiment close n'en aurait pas. Les chiffres « clos » de 04g sont donc pessimistes, et ceux de 04f ne correspondent pas exactement à un seul évent. La conclusion pratique tient toujours (garder les deux évents), mais il faudrait un bouchage étanche (carton et ruban adhésif, ou bouchon serré) pour des chiffres exacts.
 
+## Reste à faire
 1. Mesure au sonomètre du bruit rose à la place d'écoute (event.py rose G --mesure), pour les notes au niveau cible.
 2. Épaissir l'absorbant à mi-hauteur (5 à 10 cm de laine), viser 212 Hz à -10 dB sous le pic d'accord.
 3. Variante DSP plus franche, à mesurer puis à écouter ; si elle est retenue, la porter dans la config Qobuz.
