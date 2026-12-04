@@ -69,6 +69,7 @@ F1_FORT = 20.0
 VOLUME_MAX_FORT = -10.0          # plafond par defaut des paliers (option --volume-max)
 ARRET_COMPRESSION_DB = 3.0       # arret si le grave perd plus que ca par rapport au 1er palier
 ARRET_H3_DB = -20.0              # arret si H3 > 10 % entre 20 et 150 Hz
+MARGE_COMP_DB = 20.0             # compression comptee seulement 20 dB au-dessus du bruit
 MARGE_BRUIT_DB = 10.0            # H2/H3 comptees seulement 10 dB au-dessus du bruit de fond
 ARRET_PIC_DBFS = -3.0            # arret si le micro approche la saturation
 OUT = os.path.join(HERE, "resultats", "event")
@@ -653,8 +654,11 @@ CENTRES_FORT = np.array([20 * 2 ** (i / 6) for i in range(0, 34)])   # 20 Hz - ~
 
 def indicateurs(f, H1, harm, volume, ref=None):
     """Niveau normalise (dB - volume), compression vs palier de reference, H2/H3 en %."""
-    n1 = bandes(f, H1, CENTRES_FORT) - volume
+    b1 = bandes(f, H1, CENTRES_FORT)
+    n1 = b1 - volume
     res = {"volume_db": volume, "norm_db": n1}
+    if "bruit" in harm:
+        res["snr_db"] = b1 - bandes(f, harm["bruit"], CENTRES_FORT)
     for k in (2, 3):
         hk = bandes(f, harm[k], CENTRES_FORT * k)
         h = hk - (n1 + volume)
@@ -664,7 +668,12 @@ def indicateurs(f, H1, harm, volume, ref=None):
             h = np.where(hk > nb + MARGE_BRUIT_DB, h, -200.0)
         res[f"h{k}_db"] = h
     if ref is not None:
-        res["compression_db"] = n1 - ref["norm_db"]
+        c = n1 - ref["norm_db"]
+        if "snr_db" in res and "snr_db" in ref:
+            # compression comptee seulement la ou le fondamental depasse le bruit de MARGE_COMP_DB
+            # aux deux paliers (sinon le bruit de fond gonfle la reference : fausse compression)
+            c = np.where(np.minimum(res["snr_db"], ref["snr_db"]) > MARGE_COMP_DB, c, 0.0)
+        res["compression_db"] = c
     return res
 
 
