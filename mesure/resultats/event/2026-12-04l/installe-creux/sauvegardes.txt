@@ -1,0 +1,9 @@
+-rw-rw-r-- 1 rulio12 rulio12 2050 Dec  4 19:24 camilladsp-bluetooth.yml.avant-creux-2026-12-04
+-rw-rw-r-- 1 rulio12 rulio12 2050 Dec  4 19:24 camilladsp-bluetooth.yml.avant-tube.avant-creux-2026-12-04
+-rw-rw-r-- 1 rulio12 rulio12 2112 Dec  4 19:24 camilladsp-cd.yml.avant-creux-2026-12-04
+-rw-rw-r-- 1 rulio12 rulio12 2318 Dec  4 19:21 camilladsp-fichiers.yml.avant-creux-2026-12-04
+-rw-rw-r-- 1 rulio12 rulio12 2318 Dec  4 19:21 camilladsp-fichiers.yml.avant-tube.avant-creux-2026-12-04
+-rw-rw-r-- 1 rulio12 rulio12 2313 Dec  4 19:21 camilladsp-qobuz.yml.avant-creux-2026-12-04
+-rw-rw-r-- 1 rulio12 rulio12 2313 Dec  4 19:21 camilladsp-qobuz.yml.avant-tube.avant-creux-2026-12-04
+-rw-rw-r-- 1 rulio12 rulio12 2116 Dec  4 19:24 camilladsp-vinyle.yml.avant-creux-2026-12-04
+-rw-rw-r-- 1 rulio12 rulio12 2313 Dec  4 19:21 camilladsp.yml.avant-creux-2026-12-04
