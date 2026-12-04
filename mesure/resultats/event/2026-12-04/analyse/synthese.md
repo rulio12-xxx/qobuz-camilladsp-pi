@@ -121,7 +121,7 @@ Variante camilladsp-fichiers-ext.yml : Lowshelf 40 Hz +4 dB (slope 6) puis passe
 - Excursion inchangée (0,13 mm à 20 Hz au volume 0 dB).
 - Version plus franche proposée : plateau à 55 Hz, +6 dB, et passe-haut à 18 Hz d'ordre 4. On peut attendre environ +3 à +5 dB entre 25 et 40 Hz, à vérifier par la mesure.
 
-## Sans flare interne (2026-12-04i, 14 h 35)
+## Un flare interne retiré sur un des deux évents (2026-12-04i, 14 h 35)
 - L'accord est quasi identique (creux du woofer à 48,4 Hz contre 48,0 ; pic de l'évent à 53,3 contre 53,1 Hz). Le mode à 212 Hz ne change pas (-0,4 dB par rapport au pic d'accord).
 - Somme : environ **1 dB de moins entre 25 et 45 Hz** sans le flare interne.
 - À 0 dB de volume, la réponse est identique à -20 dB à ±0,3 dB : pas de compression à ce niveau, même sans flare.
