@@ -1,0 +1,4 @@
+-rw-rw-r-- 1 rulio12 rulio12 1057 Nov 26 21:31 camilladsp-bluetooth.yml.avant-memes-corrections-2026-12-04
+-rw-rw-r-- 1 rulio12 rulio12 1057 Nov 26 21:31 camilladsp-bluetooth.yml.avant-tube.avant-memes-corrections-2026-12-04
+-rw-rw-r-- 1 rulio12 rulio12 1119 Nov 26 21:30 camilladsp-cd.yml.avant-memes-corrections-2026-12-04
+-rw-rw-r-- 1 rulio12 rulio12 1123 Nov 26 21:30 camilladsp-vinyle.yml.avant-memes-corrections-2026-12-04
