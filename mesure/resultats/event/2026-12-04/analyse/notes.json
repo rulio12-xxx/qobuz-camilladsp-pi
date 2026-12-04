@@ -9,7 +9,7 @@
       "note": null
      },
      "extension_f3_hz": {
-      "valeur": 104.5,
+      "valeur": 89.2,
       "note": 0.0
      },
      "bosse_somme_db": {
@@ -17,11 +17,11 @@
       "note": 7.3
      },
      "retard_groupe_cycles": {
-      "valeur": 0.87,
+      "valeur": 0.63,
       "note": 10.0
      },
      "resonance_tuyau_db": {
-      "valeur": 11.1,
+      "valeur": 14.8,
       "note": 0.0
      },
      "forme_GD_db": {
@@ -29,16 +29,16 @@
       "note": null
      },
      "compression_db": {
-      "valeur": 0.41,
+      "valeur": 0.12,
       "note": 10.0
      },
      "h3_pct": {
-      "valeur": 0.93,
+      "valeur": 0.68,
       "note": 10.0
      },
      "h2_pct": {
-      "valeur": 0.33,
-      "note": 10.0
+      "valeur": 2.49,
+      "note": 6.0
      },
      "niveau_max_propre_db": {
       "valeur": null,
@@ -49,9 +49,9 @@
       "note": null
      }
     },
-    "note_globale": 7.0,
+    "note_globale": 6.7,
     "criteres_notes": "7/11",
-    "remarque_niveau": "niveau non calibre : juge au palier le plus fort (-42.5 dB CamillaDSP)"
+    "remarque_niveau": "niveau non calibre : juge au palier le plus fort (-24.5 dB CamillaDSP)"
    }
   }
  },
@@ -65,7 +65,7 @@
       "note": null
      },
      "extension_f3_hz": {
-      "valeur": 104.5,
+      "valeur": 89.2,
       "note": 0.0
      },
      "bosse_somme_db": {
@@ -73,11 +73,11 @@
       "note": 10.0
      },
      "retard_groupe_cycles": {
-      "valeur": 0.87,
+      "valeur": 0.63,
       "note": 10.0
      },
      "resonance_tuyau_db": {
-      "valeur": 11.1,
+      "valeur": 14.8,
       "note": 0.0
      },
      "forme_GD_db": {
@@ -85,15 +85,15 @@
       "note": null
      },
      "compression_db": {
-      "valeur": 0.41,
+      "valeur": 0.12,
       "note": 10.0
      },
      "h3_pct": {
-      "valeur": 0.93,
+      "valeur": 0.68,
       "note": 10.0
      },
      "h2_pct": {
-      "valeur": 0.33,
+      "valeur": 2.49,
       "note": 10.0
      },
      "niveau_max_propre_db": {
@@ -107,7 +107,7 @@
     },
     "note_globale": 7.3,
     "criteres_notes": "7/11",
-    "remarque_niveau": "niveau non calibre : juge au palier le plus fort (-42.5 dB CamillaDSP)"
+    "remarque_niveau": "niveau non calibre : juge au palier le plus fort (-24.5 dB CamillaDSP)"
    }
   }
  }

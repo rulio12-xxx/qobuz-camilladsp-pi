@@ -1,1 +1,13 @@
-{"nom": "event G", "session": "2026-12-04", "date": "2026-12-04T10:29:02", "entree": 1, "pic_micro_dbfs": -28.3, "volume_db": -28.0, "deux_micros": true, "calibration": null}
+{
+ "nom": "event G",
+ "session": "2026-12-04",
+ "date": "2026-12-04T10:29:02",
+ "entree": 1,
+ "pic_micro_dbfs": -28.3,
+ "volume_db": -28.0,
+ "deux_micros": true,
+ "calibration": {
+  "pa_par_unite": 13.555040184548774,
+  "derivee_de": "2026-12-04b/calibration.json, ecart de gain Scarlett mesure sur les paliers -28/-20 (entree 1 : -9,27 dB, entree 2 : -10,07 dB)"
+ }
+}

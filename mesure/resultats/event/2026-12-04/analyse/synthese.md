@@ -57,10 +57,36 @@ Deux notes sont fausses tant que les micros ne sont pas calibrés :
 - Valeurs isolées et sans suite : H2 à 15,9 % à 25 Hz sur le woofer à -20 dB, H3 à 2,3 % sur l'évent à -40 dB. Elles retombent au palier suivant : c'est du bruit.
 - Conclusion : au niveau d'écoute maximum que permet la config actuelle, l'évent ne souffle pas, ne comprime pas et ne glisse pas d'accord.
 
+## Complément de 14 h : niveaux absolus (micros calibrés à 94 dB)
+Calibration du 04/12 à 13 h 47 : entrée 1 (Behringer) 0 dBFS = 125,9 dB SPL, entrée 2 (Dayton EMM-6) 0 dBFS = 122,9 dB SPL. Pas de fichier de réponse du EMM-6 : on le suppose plat dans le grave, à ±1 dB.
+
+Les mesures du matin sont ramenées aux mêmes unités grâce à l'écart de gain mesuré sur les mêmes paliers : -9,27 dB sur l'entrée 1, -10,07 dB sur l'entrée 2 (fichier calibration_derivee.json).
+
+Au palier 0 dB, le plus fort permis par la config actuelle (-22,5 dB effectifs), en crête du sweep :
+
+| | Valeur | Repère |
+| --- | --- | --- |
+| Évent, 2 cm de l'embouchure | 115 dB SPL à 53 Hz | env. 94 dB à 1 m pour les 2 évents |
+| Vitesse de l'air au col | 1,4 m/s | souffle vers 10-17 m/s |
+| Woofer, 4 cm | 113 dB SPL | env. 91 dB à 1 m |
+| Excursion du woofer | 0,15 mm vers 28 Hz, moins de 0,6 mm partout | Xmax 7 mm |
+
+- Au niveau maximum de la config actuelle, l'évent travaille à environ 1/10 de la vitesse où il commence à souffler. Il faudrait environ **17 à 22 dB de plus** pour l'atteindre. **Le souffle n'explique donc pas ce que tu entends à l'écoute.**
+- Les notes « vitesse de l'air » et « niveau propre » au niveau cible (105 dB à la place d'écoute) demandent encore une mesure au sonomètre à la place d'écoute (event.py rose G --mesure).
+- Le micro de l'évent capte aussi le woofer au-dessus d'environ 60 Hz : la somme calculée surestime le haut du grave. Sur la courbe, le -3 dB réel du système est vers 45 Hz et le -6 dB vers 39 Hz. Le « f3 89 Hz » du tableau est un artefact.
+
+## Rembourrage (info du 04/12)
+Une seule mousse, en bas ; toutes les autres ont été retirées.
+- Le mode vertical à 212 Hz (haut-bas) n'est presque pas amorti : c'est cohérent avec son pic de +11,5 dB. Le remettre en mousse en haut **et** en bas, ou au milieu de la hauteur, est la première action à tester.
+- Si les résonances « réapparaissent » depuis qu'on a retiré les mousses, c'est la même cause.
+- Avec si peu de rembourrage, il ne peut pas expliquer l'accord bas (48,5 Hz contre 66 Hz en théorie). L'écart vient plutôt de la longueur acoustique réelle de ces évents très évasés et très proches l'un de l'autre et des parois. Les modèles simples la sous-estiment (Salvatti, Devantier et Button, AES 2002). Le test d'un évent bouché permettra de trancher.
+
 ## À faire au retour
-1. Calibrer les deux micros au calibrateur 94 dB : `event.py calib 2026-12-04 --niveau 94 --entree 1`, puis `--entree 2`. On obtiendra ainsi le SPL, la vitesse de l'air, le rapport évent/woofer et des notes justes.
+1. ~~Calibrer les deux micros~~ : fait à 13 h 47.
+1b. Mesure au sonomètre du bruit rose à la place d'écoute (event.py rose G --mesure), pour les notes au niveau cible.
+1c. (ancien) Calibrer les deux micros au calibrateur 94 dB : `event.py calib 2026-12-04 --niveau 94 --entree 1`, puis `--entree 2`. On obtiendra ainsi le SPL, la vitesse de l'air, le rapport évent/woofer et des notes justes.
 2. ~~Baisser le gain du Scarlett et refaire les paliers~~ : fait à 13 h (2026-12-04b).
 3. Test d'un évent bouché par un coussin serré. Si l'accord descend vers 35 Hz, les deux évents travaillent bien.
-4. Dire où se trouve le rembourrage et en quelle quantité.
+4. ~~Rembourrage~~ : une seule mousse, en bas.
 5. Même série sur l'enceinte droite.
 6. Essai d'un absorbant haut et bas contre le mode à 212 Hz, puis remesure.

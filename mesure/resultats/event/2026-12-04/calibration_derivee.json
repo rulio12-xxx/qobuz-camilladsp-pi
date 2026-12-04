@@ -1,0 +1,11 @@
+{
+ "entrees": {
+  "1": {
+   "pa_par_unite": 13.555040184548774
+  },
+  "2": {
+   "pa_par_unite": 8.7875299844585
+  }
+ },
+ "methode": "calibreur 94 dB passe apres coup (session 2026-12-04b), corrige de l ecart de gain Scarlett mesure entre les deux sessions sur les memes paliers"
+}
