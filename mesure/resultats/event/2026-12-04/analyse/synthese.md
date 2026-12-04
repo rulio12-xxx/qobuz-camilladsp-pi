@@ -106,6 +106,7 @@ Résultat avant/après, niveaux calibrés et ramenés à 0 dB de volume, au micr
 
 - **Boucher un évent ne fait rien gagner sous 35 Hz et fait perdre 2 à 6 dB entre 40 et 55 Hz.** On garde les deux évents.
 - Au-dessus de 60 Hz, le micro de l'évent capte aussi le woofer, et la somme y est surestimée d'environ 3 dB. La comparaison reste valable sous 55 Hz, là où l'évent domine.
+- **Deux évents bouchés (2026-12-04g, caisse close)** : -12,6 dB à 40 Hz, -12,4 à 50 Hz, -5,7 à 80 Hz, -3,6 à 100 Hz, toujours par rapport au woofer seul à 150-200 Hz. Le bass-reflex à deux évents donne **10 à 16 dB de plus entre 30 et 55 Hz**. Ce 15" pro, avec son Qts bas, est fait pour le bass-reflex : en clos, il faudrait plus de 12 dB de correction DSP.
 - Pour plus d'extension, le plus efficace est une remontée douce à la DSP entre 25 et 40 Hz, avec un passe-haut vers 20 Hz pour protéger le woofer sous l'accord. La marge est énorme : 0,14 mm d'excursion à 20 Hz au volume 0 dB, pour un Xmax de 7 mm.
 
 1. ~~Calibrer les deux micros~~ : fait à 13 h 47.
