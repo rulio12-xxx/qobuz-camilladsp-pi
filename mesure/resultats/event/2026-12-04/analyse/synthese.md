@@ -38,7 +38,7 @@ Caisse : 0,36 × 0,33 × 0,77 m intérieur, environ 82 L net. Deux évents : col
 
 ## 5. Phase
 - Avec deux micros simultanés, on dispose de la vraie phase. Le retard de groupe de la somme vaut 11,9 ms à l'accord. C'est normal pour un accord à 48 Hz : moins d'un cycle, la note est de 10/10.
-- La remontée sous 25 Hz (80 ms à 21 Hz) est la pente de 24 dB/octave sous l'accord, plus le bruit.
+- La remontée sous 25 Hz (80 ms à 21 Hz) vient de la pente raide sous l'accord (19 dB/octave mesurés) et du bruit.
 - Les « déphasages bizarres » entendus viennent probablement du mode à 212 Hz : un pic étroit de résonance tourne vite en phase et traîne dans le temps. Ils peuvent aussi venir de la pièce, que ces mesures en champ proche excluent.
 
 ## 6. Notes (provisoires, micros non calibrés)
