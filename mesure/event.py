@@ -69,6 +69,7 @@ F1_FORT = 20.0
 VOLUME_MAX_FORT = -10.0          # plafond par defaut des paliers (option --volume-max)
 ARRET_COMPRESSION_DB = 3.0       # arret si le grave perd plus que ca par rapport au 1er palier
 ARRET_H3_DB = -20.0              # arret si H3 > 10 % entre 20 et 150 Hz
+MARGE_BRUIT_DB = 10.0            # H2/H3 comptees seulement 10 dB au-dessus du bruit de fond
 ARRET_PIC_DBFS = -3.0            # arret si le micro approche la saturation
 OUT = os.path.join(HERE, "resultats", "event")
 NOM_RE = re.compile(r"^(woofer|event|bruit)\s+([GD])(\s*\d*)(\s*[a-z]?)$", re.I)
@@ -630,6 +631,12 @@ def analyse_niveau(rec, f1=F1_FORT):
         x[-int(0.05 * FS):] *= np.hanning(int(0.1 * FS))[-int(0.05 * FS):]
         _, Hk = spectre(x)
         harm[k] = Hk
+    # fenetre de bruit : meme longueur, bien avant H5, pour savoir ou H2/H3 sortent du bruit
+    st = pk - int(round(L * np.log(6) * FS)) - int(0.35 * FS)
+    if st > 0:
+        x = ir[st:st + int(0.3 * FS)].copy()
+        x[-int(0.05 * FS):] *= np.hanning(int(0.1 * FS))[-int(0.05 * FS):]
+        harm["bruit"] = spectre(x)[1]
     return f, H1, harm, lin
 
 
@@ -650,7 +657,12 @@ def indicateurs(f, H1, harm, volume, ref=None):
     res = {"volume_db": volume, "norm_db": n1}
     for k in (2, 3):
         hk = bandes(f, harm[k], CENTRES_FORT * k)
-        res[f"h{k}_db"] = hk - (n1 + volume)
+        h = hk - (n1 + volume)
+        if "bruit" in harm:
+            # harmonique a moins de MARGE_BRUIT_DB au-dessus du bruit : non mesurable, ignoree
+            nb = bandes(f, harm["bruit"], CENTRES_FORT * k)
+            h = np.where(hk > nb + MARGE_BRUIT_DB, h, -200.0)
+        res[f"h{k}_db"] = h
     if ref is not None:
         res["compression_db"] = n1 - ref["norm_db"]
     return res
