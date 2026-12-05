@@ -8,7 +8,7 @@ import numpy as np
 import event, event_analyse as ea
 FS = 44100
 CFG = "/home/rulio12/camilladsp/configs/camilladsp-qobuz.yml"
-MESURES = [("Gauche (events 75 mm + flare)", "2026-12-05c", "G", 0), ("Droite (events 125 mm)", "2026-12-05b", "D", 1)]
+MESURES = [("Gauche avant (04/12)", "2026-12-04e", "G", 0), ("Gauche (events 75 mm + flare)", "2026-12-05c", "G", 0), ("Droite (events 125 mm)", "2026-12-05b", "D", 1)]
 K = (94 + 80) / 330 * 2
 
 def biquad(f, b, a):
@@ -82,12 +82,13 @@ if __name__ == "__main__":
     if png:
         import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
         fig, ax = plt.subplots(figsize=(9, 5), dpi=130)
-        col = {"Gauche (events 75 mm + flare)": "#2e8b3a", "Droite (events 125 mm)": "#c8502a"}
+        col = {"Gauche avant (04/12)": "#1f6fb4", "Gauche (events 75 mm + flare)": "#2e8b3a", "Droite (events 125 mm)": "#c8502a"}
         for nom, (F, c) in res.items():
             m = (F >= 15) & (F <= 200)
             ax.semilogx(F[m], c["corrige"][m], color=col[nom], lw=2,
                         label=f"{nom}, corrigee : -3 dB {coupure(F, c['corrige'], 3)} Hz, -6 dB {coupure(F, c['corrige'], 6)} Hz")
-            ax.semilogx(F[m], c["brut"][m], color=col[nom], lw=1, ls="--", alpha=.6, label=f"{nom}, sans correction")
+            if "--brut" in a:
+                ax.semilogx(F[m], c["brut"][m], color=col[nom], lw=1, ls="--", alpha=.6, label=f"{nom}, sans correction")
         for n in (3, 6):
             ax.axhline(-n, color="#777", lw=.8, ls=":"); ax.text(15.5, -n + .3, f"-{n} dB", color="#555", fontsize=8)
         ax.set_xlim(15, 200); ax.set_ylim(-24, 9)
