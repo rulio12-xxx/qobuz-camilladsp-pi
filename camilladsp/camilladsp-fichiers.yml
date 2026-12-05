@@ -1,3 +1,9 @@
+title: fichiers - sans traitement (remise a zero 26/11/2026)
+description: 'Aucun filtre : seulement un gain fixe (niveau). loud_bass/loud_treble
+  definis mais hors pipeline (service loudness sans effet). Ancien etat : ~/camilladsp/restaurer-avant-zero.sh
+  | 04/12/2026 : + ext2 (bump 30 Hz +6 dB Q1.5, HP 18 Hz o4) pour ecoute de quelques
+  jours ; retour : ~/camilladsp/restaurer-avant-ext2.sh | 04/12/2026 : + grave_shelf
+  (Lowshelf 100 Hz +2,5 dB q 0,6) ; retour a ext2 seul : ~/camilladsp/restaurer-avant-grave25.sh'
 devices:
   samplerate: 44100
   chunksize: 2048
@@ -6,408 +12,31 @@ devices:
   silence_timeout: 200
   enable_rate_adjust: true
   capture_samplerate: 44100
-  resampler:
-    type: AsyncSinc
-    profile: Balanced
   capture:
     type: Alsa
     channels: 2
-    device: "hw:10,1,1"
+    device: hw:10,1,1
     format: F32_LE
   playback:
     type: Alsa
     channels: 2
-    device: "hw:CARD=II,DEV=0"
+    device: hw:CARD=II,DEV=0
     format: S32_LE
-
 filters:
-  notch_42_L:
-    type: Biquad
-    description: creux recurrents (22/11/2026, renforce a l'ecoute)
-    parameters:
-      type: Peaking
-      freq: 42
-      gain: -4.0
-      q: 8.0
-  creux_L_80:
-    type: Biquad
-    description: creux recurrents (22/11/2026, renforce a l'ecoute)
-    parameters:
-      type: Peaking
-      freq: 80
-      gain: 8.0
-      q: 6.0
-  creux_L_120:
-    type: Biquad
-    description: creux recurrents (22/11/2026, renforce a l'ecoute)
-    parameters:
-      type: Peaking
-      freq: 120
-      gain: 9.0
-      q: 6.0
-  creux_R_47:
-    type: Biquad
-    description: creux recurrents (22/11/2026, renforce a l'ecoute)
-    parameters:
-      type: Peaking
-      freq: 47
-      gain: 8.0
-      q: 3.0
-  creux_R_130:
-    type: Biquad
-    description: creux recurrents (22/11/2026, renforce a l'ecoute)
-    parameters:
-      type: Peaking
-      freq: 130
-      gain: 9.0
-      q: 5.0
-  creux_R_182:
-    type: Biquad
-    description: creux recurrents (22/11/2026, renforce a l'ecoute)
-    parameters:
-      type: Peaking
-      freq: 182
-      gain: 10.0
-      q: 6.0
-  bosse_R_104:
-    type: Biquad
-    description: creux recurrents (22/11/2026, renforce a l'ecoute)
-    parameters:
-      type: Peaking
-      freq: 104
-      gain: -5.0
-      q: 4.0
-  bosse_R_152:
-    type: Biquad
-    description: creux recurrents (22/11/2026, renforce a l'ecoute)
-    parameters:
-      type: Peaking
-      freq: 152
-      gain: -7.0
-      q: 6.0
-  aigu_pente:
-    type: Biquad
-    description: pente douce dans l'aigu (demande du 20/11/2026)
-    parameters:
-      type: Highshelf
-      freq: 2500
-      gain: -1.5
-      q: 0.5
-  notch_42:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 42
-      gain: -9.0
-      q: 8.0
-  notch_64:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 64
-      gain: -9.0
-      q: 8.0
-  treble_air:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 11800
-      gain: 4.5
-      q: 3.0
-  kick_body_L:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 80
-      gain: 4.0
-      q: 4.0
-  kick_body_R:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 80
-      gain: 3.5
-      q: 4.0
-  click_boost:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 2600
-      gain: 2.0
-      q: 3.0
-  mode50_cut_R:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 50
-      gain: -10.0
-      q: 5.5
-  mode50_cut_L:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 55
-      gain: -7.0
-      q: 4.5
-  kick_fill_R:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 70
-      gain: 3.2
-      q: 1.8
-  balance_L:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 790
-      gain: -2.3
-      q: 0.55
-  kick:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 180
-      gain: -2.5
-      q: 0.9
-  delay_L:
-    type: Delay
-    parameters:
-      delay: 1.2
-      unit: ms
-      subsample: true
-  delay_R:
-    type: Delay
-    parameters:
-      delay: 0
-      unit: ms
-      subsample: true
   preamp:
     type: Gain
+    description: niveau fixe, regle pour ne pas monter le volume par rapport a avant
+      le 26/11
     parameters:
-      gain: -20.5
-  limiter:
-    type: Limiter
-    parameters:
-      clip_limit: -0.5
-      soft_clip: true
-  filterL_1:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 56.1
-      gain: -3.0
-      q: 5.381
-  filterL_2:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 70.5
-      gain: -0.5
-      q: 2.992
-  filterL_3:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 93.2
-      gain: -7.9
-      q: 4.272
-  filterL_4:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 113.5
-      gain: 4.5
-      q: 4.477
-  filterL_5:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 124.0
-      gain: 0.0
-      q: 7.419
-  filterL_6:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 160.5
-      gain: -11.5
-      q: 4.542
-  filterL_7:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 231.0
-      gain: 1.5
-      q: 6.877
-  filterL_8:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 244.0
-      gain: -4.7
-      q: 4.911
-  filterL_9:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 328.0
-      gain: -5.3
-      q: 2.907
-  filterL_10:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 406.0
-      gain: -4.2
-      q: 4.999
-  filterL_11:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 504.0
-      gain: 5.5
-      q: 1.212
-  filterL_12:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 905.0
-      gain: 1.5
-      q: 5.0
-  filterL_13:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 1494.0
-      gain: -3.2
-      q: 1.052
-  filterL_14:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 1948.0
-      gain: 7.0
-      q: 5.621
-  filterL_15:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 3258.0
-      gain: -3.1
-      q: 4.193
-  filterL_16:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 7427.0
-      gain: 2.5
-      q: 2.793
-  filterR_0:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 56.0
-      gain: 2.0
-      q: 3.500
-  filterR_01:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 64.0
-      gain: 16.5
-      q: 6.000
-  filterR_1:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 150.0
-      gain: 1.8
-      q: 7.180
-  filterR_2:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 223.0
-      gain: -3.0
-      q: 2.791
-  filterR_3:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 304.0
-      gain: 2.5
-      q: 4.999
-  filterR_4:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 447.0
-      gain: -4.6
-      q: 3.907
-  filterR_5:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 501.0
-      gain: 5.8
-      q: 7.496
-  filterR_6:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 663.0
-      gain: 3.1
-      q: 6.966
-  filterR_7:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 1013.0
-      gain: -4.3
-      q: 2.385
-  filterR_8:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 1632.0
-      gain: -4.5
-      q: 3.217
-  filterR_9:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 2248.0
-      gain: 1.8
-      q: 7.493
-  filterR_10:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 3478.0
-      gain: -2.4
-      q: 2.629
-  filterR_11:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 5587.0
-      gain: 2.6
-      q: 7.308
-  filterR_12:
-    type: Biquad
-    parameters:
-      type: Peaking
-      freq: 7501.0
-      gain: 0.5
-      q: 1.821
+      gain: -18.5
   loud_bass:
     type: Biquad
+    description: loudness 05/12/2026 - remontee large sous 100 Hz, gain pilote par le service loudness (0 au-dessus de -20 dB)
     parameters:
-      type: Peaking
-      freq: 80
+      type: Lowshelf
+      freq: 100
       gain: 0.0
-      q: 4.0
+      q: 0.7
   loud_treble:
     type: Biquad
     parameters:
@@ -415,91 +44,208 @@ filters:
       freq: 3500
       gain: 0.0
       q: 1.2
-processors:
-  tube:
-    type: Compressor
+  ext2_bump:
+    type: Biquad
+    description: 'ext2 04/12/2026 : renfort 30 Hz (test ecoute)'
     parameters:
-      channels: 2
-      attack: 0.005
-      release: 0.05
-      threshold: -22
-      factor: 3.0
-      makeup_gain: 2.0
-      clip_limit: -0.3
-      soft_clip: true
+      type: Peaking
+      freq: 30
+      gain: 6.0
+      q: 1.5
+  ext2_hp:
+    type: BiquadCombo
+    description: 'ext2 04/12/2026 : passe-haut 18 Hz o4'
+    parameters:
+      type: ButterworthHighpass
+      freq: 18
+      order: 4
+  grave_shelf:
+    type: Biquad
+    description: 'grave25 04/12/2026 : renfort doux et large du grave'
+    parameters:
+      type: Lowshelf
+      freq: 90
+      gain: 3.5
+      q: 0.6
+  renfort_R_65:
+    type: Biquad
+    description: renfort voie droite 04/12/2026 (accord 18h16)
+    parameters:
+      type: Peaking
+      freq: 65
+      gain: 3.0
+      q: 1.4
+  renfort_R_170:
+    type: Biquad
+    description: renfort voie droite 04/12/2026 (accord 18h16)
+    parameters:
+      type: Peaking
+      freq: 170
+      gain: 2.0
+      q: 1.0
+  creux_L_78:
+    type: Biquad
+    description: creux/bosse de piece 04/12/2026 (place d ecoute 18/11)
+    parameters:
+      type: Peaking
+      freq: 78
+      gain: 3.0
+      q: 3.0
+  creux_L_122:
+    type: Biquad
+    description: creux/bosse de piece 04/12/2026 (place d ecoute 18/11)
+    parameters:
+      type: Peaking
+      freq: 122
+      gain: 3.0
+      q: 3.0
+  bosse_L_160:
+    type: Biquad
+    description: creux/bosse de piece 04/12/2026 (place d ecoute 18/11)
+    parameters:
+      type: Peaking
+      freq: 160
+      gain: -3.0
+      q: 3.0
+  creux_R_82:
+    type: Biquad
+    description: creux/bosse de piece 04/12/2026 (place d ecoute 18/11)
+    parameters:
+      type: Peaking
+      freq: 82
+      gain: 3.0
+      q: 3.0
+  creux_R_125:
+    type: Biquad
+    description: creux/bosse de piece 04/12/2026 (place d ecoute 18/11)
+    parameters:
+      type: Peaking
+      freq: 125
+      gain: 3.0
+      q: 3.0
+  bosse_R_100:
+    type: Biquad
+    description: creux/bosse de piece 04/12/2026 (place d ecoute 18/11)
+    parameters:
+      type: Peaking
+      freq: 100
+      gain: -4.0
+      q: 3.0
+  bosse_R_160:
+    type: Biquad
+    description: creux/bosse de piece 04/12/2026 (place d ecoute 18/11)
+    parameters:
+      type: Peaking
+      freq: 160
+      gain: -4.0
+      q: 3.0
+  piece_L_54:
+    type: Biquad
+    description: bosse de piece 05/12/2026 (moyenne 4 micros, devant/derriere le porche)
+    parameters:
+      type: Peaking
+      freq: 54
+      gain: -8.0
+      q: 5.0
+  piece_R_44:
+    type: Biquad
+    description: bosse de piece 05/12/2026 (moyenne 4 micros, devant/derriere le porche)
+    parameters:
+      type: Peaking
+      freq: 44
+      gain: -6.0
+      q: 2.5
+  piece_R_55:
+    type: Biquad
+    description: bosse de piece 05/12/2026 (moyenne 4 micros, devant/derriere le porche)
+    parameters:
+      type: Peaking
+      freq: 55
+      gain: -4.0
+      q: 5.0
+  delai_L:
+    type: Delay
+    description: delai gauche 05/12/2026 (droite ~0,97 ms plus loin, 3 mesures, moyenne des 2 micros derriere le porche)
+    parameters:
+      delay: 0.97
+      unit: ms
+      subsample: false
+  poche_L_68:
+    type: Biquad
+    description: poche douce 05/12/2026 (creux de piece, moyenne 4 micros devant/derriere le porche)
+    parameters:
+      type: Peaking
+      freq: 68
+      gain: 3.0
+      q: 3.0
+  poche_R_62:
+    type: Biquad
+    description: poche douce 05/12/2026 (creux de piece, moyenne 4 micros devant/derriere le porche)
+    parameters:
+      type: Peaking
+      freq: 62
+      gain: 3.0
+      q: 3.0
+  grave_R_100:
+    type: Biquad
+    description: renfort grave droite 05/12/2026 (droite ~4 dB sous la gauche sous 100 Hz)
+    parameters:
+      type: Lowshelf
+      freq: 100
+      gain: 3.0
+      q: 0.7
+  coupe_L_88:
+    type: Biquad
+    description: coupe douce gauche 05/12/2026 (pic de piece 80-95 Hz, homogeneiser avec la droite)
+    parameters:
+      type: Peaking
+      freq: 88
+      gain: -5.0
+      q: 2.0
+  infra_L_39:
+    type: Biquad
+    description: extreme grave gauche 05/12/2026 (aligner sur la droite sous 38 Hz, +3,5 a +5 dB de 22 a 35 Hz, -2 dB vers 45 Hz)
+    parameters:
+      type: Lowshelf
+      freq: 39
+      gain: 2.5
+      q: 3.0
+  balance_L_1dB:
+    type: Gain
+    description: balance 05/12/2026 (gauche +1 dB, demande de Rulio12 ; mesure 500-2000 Hz G-D -1,2 dB)
+    parameters:
+      gain: 1.0
 pipeline:
-  - type: Filter
-    channels: [0]
-    names:
-      - preamp
-      - mode50_cut_L
-      - kick_body_L
-      - click_boost
-      - filterL_1
-      - filterL_2
-      - filterL_3
-      - filterL_4
-      - filterL_5
-      - filterL_6
-      - filterL_7
-      - filterL_8
-      - filterL_9
-      - filterL_10
-      - filterL_11
-      - filterL_12
-      - filterL_13
-      - filterL_14
-      - filterL_15
-      - filterL_16
-      - treble_air
-      - balance_L
-      - notch_42_L
-      - creux_L_80
-      - creux_L_120
-      - delay_L
-      - loud_bass
-      - loud_treble
-  - type: Filter
-    channels: [1]
-    names:
-      - preamp
-      - kick_fill_R
-      - mode50_cut_R
-      - notch_42
-      - notch_64
-      - kick_body_R
-      - click_boost
-      - filterR_0
-      - filterR_01
-      - filterR_1
-      - filterR_2
-      - filterR_3
-      - filterR_4
-      - filterR_5
-      - filterR_6
-      - filterR_7
-      - filterR_8
-      - filterR_9
-      - filterR_10
-      - filterR_11
-      - filterR_12
-      - treble_air
-      - kick
-      - creux_R_47
-      - creux_R_130
-      - creux_R_182
-      - bosse_R_104
-      - bosse_R_152
-      - delay_R
-      - loud_bass
-      - loud_treble
-  - type: Filter
-    channels: [0, 1]
-    names:
-      - aigu_pente
-  - type: Processor
-    name: tube
-  - type: Filter
-    channels: [0, 1]
-    names:
-      - limiter
+- type: Filter
+  channels: [0, 1]
+  names:
+  - preamp
+  - ext2_bump
+  - ext2_hp
+  - grave_shelf
+  - loud_bass
+  - loud_treble
+- type: Filter
+  channels: [1]
+  names:
+  - renfort_R_65
+  - renfort_R_170
+  - creux_R_82
+  - creux_R_125
+  - bosse_R_100
+  - bosse_R_160
+  - piece_R_44
+  - piece_R_55
+  - grave_R_100
+  - poche_R_62
+- type: Filter
+  channels: [0]
+  names:
+  - creux_L_122
+  - bosse_L_160
+  - piece_L_54
+  - poche_L_68
+  - coupe_L_88
+  - infra_L_39
+  - balance_L_1dB
+  - delai_L

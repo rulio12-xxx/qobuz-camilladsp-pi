@@ -31,11 +31,12 @@ filters:
       gain: -25.5
   loud_bass:
     type: Biquad
+    description: loudness 05/12/2026 - remontee large sous 100 Hz, gain pilote par le service loudness (0 au-dessus de -20 dB)
     parameters:
-      type: Peaking
-      freq: 80
+      type: Lowshelf
+      freq: 100
       gain: 0.0
-      q: 4.0
+      q: 0.7
   loud_treble:
     type: Biquad
     parameters:
@@ -214,20 +215,6 @@ filters:
     description: balance 05/12/2026 (gauche +1 dB, demande de Rulio12 ; mesure 500-2000 Hz G-D -1,2 dB)
     parameters:
       gain: 1.0
-  phase_L:
-    type: Conv
-    description: TEST correction de phase du grave 05/12/2026 (70 % de la phase minimale enceinte+filtres, 16384 points, latence 186 ms)
-    parameters:
-      type: Raw
-      filename: /home/rulio12/camilladsp/fir/phase_G.raw
-      format: F32_LE
-  phase_R:
-    type: Conv
-    description: TEST correction de phase du grave 05/12/2026 (70 % de la phase minimale enceinte+filtres, 16384 points, latence 186 ms)
-    parameters:
-      type: Raw
-      filename: /home/rulio12/camilladsp/fir/phase_D.raw
-      format: F32_LE
 pipeline:
 - type: Filter
   channels: [0, 1]
@@ -236,6 +223,8 @@ pipeline:
   - ext2_bump
   - ext2_hp
   - grave_shelf
+  - loud_bass
+  - loud_treble
 - type: Filter
   channels: [1]
   names:
@@ -249,7 +238,6 @@ pipeline:
   - piece_R_55
   - grave_R_100
   - poche_R_62
-  - phase_R
 - type: Filter
   channels: [0]
   names:
@@ -261,4 +249,3 @@ pipeline:
   - infra_L_39
   - balance_L_1dB
   - delai_L
-  - phase_L
