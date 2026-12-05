@@ -6,7 +6,8 @@ import math, sys, json
 import numpy as np
 import event, event_analyse as ea
 
-SESSIONS = [("Gauche 05/12 (evts 75 mm + flare)", "2026-12-05c", "G"),
+SESSIONS = [("Droite 05/12 (evts 125 mm + flare)", "2026-12-05d", "D"),
+            ("Gauche 05/12 (evts 75 mm + flare)", "2026-12-05c", "G"),
             ("Droite 05/12 (evts 125 mm)", "2026-12-05b", "D"),
             ("Gauche 04/12 (04e)", "2026-12-04e", "G"),
             ("Droite 04/12 (04m)", "2026-12-04m", "D"),
