@@ -1,7 +1,7 @@
-# Enceinte gauche, évents de 125 mm avec flare collé (2026-12-05c, 14 h 08)
+# Enceinte gauche, évents de 75 mm avec flare collé (2026-12-05c, 14 h 08)
 Même mesure que pour la droite (config sans correction, volume -20 dB, deux micros calibrés). Bruit de fond très bas (-65,9 dBFS).
 
-| | Gauche 04/12 (04e) | Gauche 125 mm + flare | Droite 125 mm |
+| | Gauche 04/12 (04e) | Gauche 75 mm + flare | Droite 125 mm |
 | --- | --- | --- | --- |
 | Creux du woofer vers 50 Hz | 48,0 Hz | **46,9 Hz** | 49,8 Hz |
 | Somme à 30 / 35 Hz | -9,8 / -4,2 dB | -7,6 / -2,3 dB | -11,0 / -5,1 dB |

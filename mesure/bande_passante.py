@@ -8,7 +8,7 @@ import numpy as np
 import event, event_analyse as ea
 FS = 44100
 CFG = "/home/rulio12/camilladsp/configs/camilladsp-qobuz.yml"
-MESURES = [("Gauche (events 125 mm + flare)", "2026-12-05c", "G", 0), ("Droite (events 125 mm)", "2026-12-05b", "D", 1)]
+MESURES = [("Gauche (events 75 mm + flare)", "2026-12-05c", "G", 0), ("Droite (events 125 mm)", "2026-12-05b", "D", 1)]
 K = (94 + 80) / 330 * 2
 
 def biquad(f, b, a):
@@ -82,7 +82,7 @@ if __name__ == "__main__":
     if png:
         import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
         fig, ax = plt.subplots(figsize=(9, 5), dpi=130)
-        col = {"Gauche (events 125 mm + flare)": "#1f6fb4", "Droite (events 125 mm)": "#c8502a"}
+        col = {"Gauche (events 75 mm + flare)": "#1f6fb4", "Droite (events 125 mm)": "#c8502a"}
         for nom, (F, c) in res.items():
             m = (F >= 15) & (F <= 200)
             ax.semilogx(F[m], c["corrige"][m], color=col[nom], lw=2,
