@@ -82,7 +82,7 @@ if __name__ == "__main__":
     if png:
         import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
         fig, ax = plt.subplots(figsize=(9, 5), dpi=130)
-        col = {"Gauche (events 75 mm + flare)": "#1f6fb4", "Droite (events 125 mm)": "#c8502a"}
+        col = {"Gauche (events 75 mm + flare)": "#2e8b3a", "Droite (events 125 mm)": "#c8502a"}
         for nom, (F, c) in res.items():
             m = (F >= 15) & (F <= 200)
             ax.semilogx(F[m], c["corrige"][m], color=col[nom], lw=2,
