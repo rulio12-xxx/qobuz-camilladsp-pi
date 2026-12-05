@@ -7,7 +7,9 @@
   - Gauche : longueur 75 mm, flare collé.
   - Droite : longueur 125 mm, flare collé (montage bricolé).
 - Mesures champ proche (05/12) : creux du woofer 46,9 Hz à gauche et 49,5 Hz à droite ; coupure -3/-6 dB avec corrections 33/30 Hz à gauche et 35/31 Hz à droite.
-- Mousses : une couche à mi-hauteur contre le mode de caisse vertical à 212 Hz (à confirmer : autres mousses en place ?).
+- Mousses (dans chaque enceinte) :
+  - à mi-hauteur : un pain de mousse entier, enroulé (contre le mode de caisse vertical à 212 Hz) ;
+  - au fond : deux couches de mousse.
 
 ## Pièce
 - Écart entre enceintes : 3,0 m centre à centre.
