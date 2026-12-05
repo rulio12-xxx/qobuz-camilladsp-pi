@@ -11,6 +11,7 @@ Mesures dans la pièce : 2 micros sur pied (Behringer ECM8000 entrée 1, Dayton 
 | Extrême grave gauche | `infra_L_39` lowshelf 39 Hz +2,5 dB Q3 (+3,5 à +5 dB de 22 à 35 Hz, -2 dB vers 45 Hz) | restaurer-avant-infraG.sh |
 | Balance | `balance_L_1dB` gauche +1 dB (demande de Rulio12 ; mesure : gauche 1,2 dB sous la droite entre 500 et 2000 Hz) | restaurer-avant-balanceG.sh |
 | Niveau global | `preamp` +3 dB sur toutes les sources (Qobuz -26,5 ; Fichiers et CD -19,5 ; Bluetooth -15,5 ; Vinyle -16,5). Marge restante pour un 30 Hz plein niveau : de -0,8 dB (Bluetooth) à -11,8 dB (Qobuz) | restaurer-avant-preamp3.sh |
+| Niveau global (2) | `preamp` encore +1 dB (Bluetooth +0,5 dB) : Qobuz -25,5 ; Fichiers et CD -18,5 ; Bluetooth -15,0 ; Vinyle -15,5. Marge pire cas (30 Hz plein niveau) : Bluetooth -0,3 dB, Vinyle -0,8 dB, CD/Fichiers -3,8 dB, Qobuz -10,8 dB | restaurer-avant-preamp4.sh |
 
 Conservés : ext2 (bump 30 Hz +6, HP 18 Hz o4), grave_shelf (90 Hz +3,5), corrections du 04/12.
 
