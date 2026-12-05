@@ -10,6 +10,10 @@
 - Mousses (dans chaque enceinte) :
   - à mi-hauteur : un pain de mousse entier, enroulé (contre le mode de caisse vertical à 212 Hz) ;
   - au fond : deux couches de mousse.
+  - gauche seulement (ajout du 05/12, 16 h 39) : une demi-mousse devant l'entrée intérieure des évents (5 à 10 cm laissés libres devant l'évent, position à confirmer).
+
+## Journal
+- 05/12/2026, 16 h 39 : demi-mousse ajoutée dans l'enceinte gauche. Raison : la courbe finale montrait à gauche un excès de +6 à +7 dB par rapport à la droite vers 170-200 Hz. Le woofer est identique des deux côtés, mais le micro d'évent gauche voit 5 dB de plus à 200 Hz (+3,8 contre -1,3 dB) : c'est le mode de caisse vertical (≈ 200-210 Hz) qui sort par l'évent court de la gauche (75 mm), mieux que par celui de 125 mm à droite. Correction faite dans l'enceinte plutôt qu'au DSP (pas de coupe à 185 Hz). Effet non encore mesuré.
 
 ## Pièce
 - Écart entre enceintes : 3,0 m centre à centre.
