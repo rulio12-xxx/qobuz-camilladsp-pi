@@ -1,0 +1,195 @@
+title: bluetooth - sans traitement (remise a zero 26/11/2026)
+description: 'Aucun filtre : seulement un gain fixe (niveau). loud_bass/loud_treble
+  definis mais hors pipeline (service loudness sans effet). Ancien etat : ~/camilladsp/restaurer-avant-zero.sh'
+devices:
+  samplerate: 44100
+  chunksize: 2048
+  queuelimit: 4
+  silence_threshold: -80
+  silence_timeout: 200
+  enable_rate_adjust: true
+  capture_samplerate: 44100
+  capture:
+    type: Alsa
+    channels: 2
+    device: hw:11,1
+    format: S16_LE
+  playback:
+    type: Alsa
+    channels: 2
+    device: hw:CARD=II,DEV=0
+    format: S32_LE
+filters:
+  preamp:
+    type: Gain
+    description: niveau fixe, regle pour ne pas monter le volume par rapport a avant
+      le 26/11
+    parameters:
+      gain: -18.5
+  loud_bass:
+    type: Biquad
+    parameters:
+      type: Peaking
+      freq: 80
+      gain: 0.0
+      q: 4.0
+  loud_treble:
+    type: Biquad
+    parameters:
+      type: Peaking
+      freq: 3500
+      gain: 0.0
+      q: 1.2
+  ext2_bump:
+    type: Biquad
+    description: 'ext2 04/12/2026 : renfort 30 Hz (test ecoute)'
+    parameters:
+      type: Peaking
+      freq: 30
+      gain: 6.0
+      q: 1.5
+  ext2_hp:
+    type: BiquadCombo
+    description: 'ext2 04/12/2026 : passe-haut 18 Hz o4'
+    parameters:
+      type: ButterworthHighpass
+      freq: 18
+      order: 4
+  grave_shelf:
+    type: Biquad
+    description: 'grave25 04/12/2026 : renfort doux et large du grave'
+    parameters:
+      type: Lowshelf
+      freq: 90
+      gain: 3.5
+      q: 0.6
+  renfort_R_65:
+    type: Biquad
+    description: renfort voie droite 04/12/2026 (accord 18h16)
+    parameters:
+      type: Peaking
+      freq: 65
+      gain: 3.0
+      q: 1.4
+  renfort_R_170:
+    type: Biquad
+    description: renfort voie droite 04/12/2026 (accord 18h16)
+    parameters:
+      type: Peaking
+      freq: 170
+      gain: 2.0
+      q: 1.0
+  creux_L_78:
+    type: Biquad
+    description: creux/bosse de piece 04/12/2026 (place d ecoute 18/11)
+    parameters:
+      type: Peaking
+      freq: 78
+      gain: 3.0
+      q: 3.0
+  creux_L_122:
+    type: Biquad
+    description: creux/bosse de piece 04/12/2026 (place d ecoute 18/11)
+    parameters:
+      type: Peaking
+      freq: 122
+      gain: 3.0
+      q: 3.0
+  bosse_L_160:
+    type: Biquad
+    description: creux/bosse de piece 04/12/2026 (place d ecoute 18/11)
+    parameters:
+      type: Peaking
+      freq: 160
+      gain: -3.0
+      q: 3.0
+  creux_R_82:
+    type: Biquad
+    description: creux/bosse de piece 04/12/2026 (place d ecoute 18/11)
+    parameters:
+      type: Peaking
+      freq: 82
+      gain: 3.0
+      q: 3.0
+  creux_R_125:
+    type: Biquad
+    description: creux/bosse de piece 04/12/2026 (place d ecoute 18/11)
+    parameters:
+      type: Peaking
+      freq: 125
+      gain: 3.0
+      q: 3.0
+  bosse_R_100:
+    type: Biquad
+    description: creux/bosse de piece 04/12/2026 (place d ecoute 18/11)
+    parameters:
+      type: Peaking
+      freq: 100
+      gain: -4.0
+      q: 3.0
+  bosse_R_160:
+    type: Biquad
+    description: creux/bosse de piece 04/12/2026 (place d ecoute 18/11)
+    parameters:
+      type: Peaking
+      freq: 160
+      gain: -4.0
+      q: 3.0
+  piece_L_54:
+    type: Biquad
+    description: bosse de piece 05/12/2026 (moyenne 4 micros, devant/derriere le porche)
+    parameters:
+      type: Peaking
+      freq: 54
+      gain: -8.0
+      q: 5.0
+  piece_R_44:
+    type: Biquad
+    description: bosse de piece 05/12/2026 (moyenne 4 micros, devant/derriere le porche)
+    parameters:
+      type: Peaking
+      freq: 44
+      gain: -6.0
+      q: 2.5
+  piece_R_55:
+    type: Biquad
+    description: bosse de piece 05/12/2026 (moyenne 4 micros, devant/derriere le porche)
+    parameters:
+      type: Peaking
+      freq: 55
+      gain: -4.0
+      q: 5.0
+  delai_L:
+    type: Delay
+    description: delai gauche 05/12/2026 (droite ~0,97 ms plus loin, 3 mesures, moyenne des 2 micros derriere le porche)
+    parameters:
+      delay: 0.97
+      unit: ms
+      subsample: false
+pipeline:
+- type: Filter
+  channels: [0, 1]
+  names:
+  - preamp
+  - ext2_bump
+  - ext2_hp
+  - grave_shelf
+- type: Filter
+  channels: [1]
+  names:
+  - renfort_R_65
+  - renfort_R_170
+  - creux_R_82
+  - creux_R_125
+  - bosse_R_100
+  - bosse_R_160
+  - piece_R_44
+  - piece_R_55
+- type: Filter
+  channels: [0]
+  names:
+  - creux_L_78
+  - creux_L_122
+  - bosse_L_160
+  - piece_L_54
+  - delai_L
