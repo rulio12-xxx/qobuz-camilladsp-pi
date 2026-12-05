@@ -19,7 +19,7 @@ import time
 
 from camilladsp import CamillaClient
 
-REF_DB = -20.0          # niveau global de reference (compensation nulle) - abaisse de 3dB le 02/10 (etait -17dB depuis le 23/09) : le loudness demarre plus tard
+REF_DB = -20.0          # 05/12/2026 : confirme, le loudness agit a partir de -20 dB et en dessous - niveau global de reference (compensation nulle) - abaisse de 3dB le 02/10 (etait -17dB depuis le 23/09) : le loudness demarre plus tard
 BASS_STEP = 4.0         # dB de baisse pour +1 dB de grave
 BASS_MAX = 4.0          # compensation grave maximale - abaissee de 8.0 le 02/10 (le kick a ses propres filtres dedies, le large bande n'a plus besoin d'autant)
 TREBLE_RATIO = 0.75    # l'aigu suit le grave, aux 3/4 - teste le 02/10 a -32dB (etait 0.5)
@@ -89,6 +89,14 @@ def main():
                 continue
 
             bass, treble = gains_for(dac + cdsp)
+            # un rechargement de config (changement de source, A/B) remet les gains du fichier :
+            # on relit le gain reellement actif pour le reappliquer (05/12/2026)
+            try:
+                actif = float(client.config.active()["filters"]["loud_bass"]["parameters"]["gain"])
+                if applied[0] is not None and abs(actif - applied[0]) > 0.05:
+                    applied = (None, None)
+            except Exception:
+                pass
             if (applied[0] is None
                     or abs(bass - applied[0]) >= MIN_DELTA
                     or abs(treble - applied[1]) >= MIN_DELTA):
