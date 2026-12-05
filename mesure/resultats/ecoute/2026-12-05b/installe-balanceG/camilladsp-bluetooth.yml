@@ -208,9 +208,9 @@ filters:
       q: 3.0
   balance_L_1dB:
     type: Gain
-    description: balance 05/12/2026 (gauche -1 dB a l ecoute, demande de Rulio12)
+    description: balance 05/12/2026 (gauche +1 dB, demande de Rulio12 ; mesure 500-2000 Hz G-D -1,2 dB)
     parameters:
-      gain: -1.0
+      gain: 1.0
 pipeline:
 - type: Filter
   channels: [0, 1]

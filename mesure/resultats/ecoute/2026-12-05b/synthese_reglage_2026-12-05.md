@@ -9,7 +9,7 @@ Mesures dans la pièce : 2 micros sur pied (Behringer ECM8000 entrée 1, Dayton 
 | Équilibre du grave et creux | D `grave_R_100` lowshelf 100 Hz +3 dB, `poche_R_62` 62 Hz +3 dB Q3 ; G `poche_L_68` 68 Hz +3 dB Q3 ; `creux_L_78` retiré du pipeline | restaurer-avant-poche.sh |
 | Pic gauche 80-95 Hz | `coupe_L_88` 88 Hz -5 dB Q2 | restaurer-avant-coupe88.sh |
 | Extrême grave gauche | `infra_L_39` lowshelf 39 Hz +2,5 dB Q3 (+3,5 à +5 dB de 22 à 35 Hz, -2 dB vers 45 Hz) | restaurer-avant-infraG.sh |
-| Balance | `balance_L_1dB` gauche -1 dB (à l'écoute ; mesure : G-D +0,25 dB sur 20 Hz-20 kHz) | restaurer-avant-balanceG.sh |
+| Balance | `balance_L_1dB` gauche +1 dB (demande de Rulio12 ; mesure : gauche 1,2 dB sous la droite entre 500 et 2000 Hz) | restaurer-avant-balanceG.sh |
 
 Conservés : ext2 (bump 30 Hz +6, HP 18 Hz o4), grave_shelf (90 Hz +3,5), corrections du 04/12.
 
