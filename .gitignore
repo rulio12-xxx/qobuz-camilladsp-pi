@@ -15,3 +15,5 @@ logos/
 venv/
 **/*password*
 *.avant-*
+# code source de notre proxy (fichiers publics, pas de secrets)
+!qobuz-proxy-hub/**/*.py
