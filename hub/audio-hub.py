@@ -132,6 +132,7 @@ def status_json():
                        "kickbody": kickbody_enabled(),
                        "kick": kick_niveau(),
                        "kick_fir": _KICK_FIR[0],
+                       "variante": variante_qobuz(),
                        "notch": notch_enabled(),
                        "phase": phase_state(),
                        "vol": vol})
@@ -239,6 +240,28 @@ def kick_niveau():
         return min(KICK_NIVEAUX, key=lambda k: abs(KICK_NIVEAUX[k][0] - g))
     except Exception:
         return None
+
+
+# 06/12/2026 : l'ancien bouton Kick bascule Qobuz entre la reference et la variante
+# « a la Petoin » (D.Petoin) via ~/camilladsp/choisir-test.sh.
+CHOISIR = "/home/rulio12/camilladsp/choisir-test.sh"
+
+
+def variante_qobuz():
+    try:
+        out = subprocess.run([CHOISIR], capture_output=True, text=True, timeout=5).stdout
+        if "test-petoin" in out:
+            return "petoin"
+        if "version reference" in out:
+            return "reference"
+        return "autre"
+    except Exception:
+        return None
+
+
+def set_variante(v):
+    if v in ("reference", "petoin"):
+        subprocess.run([CHOISIR, v], capture_output=True, timeout=15)
 
 
 def kickbody_enabled():
@@ -457,7 +480,7 @@ input[type=range]{accent-color:var(--ac);}
   <div class="tuberow">
     <button class="tubebtn" id="tubeToggle" onclick="toggleTube()">Lampes</button>
     <button class="tubebtn" id="loudToggle" onclick="toggleLoud()">Loudness</button>
-    <button class="tubebtn" id="kbToggle" onclick="toggleKickbody()">Kick</button>
+    <button class="tubebtn" id="kbToggle" onclick="toggleVariante()">R\u00e9f\u00e9rence</button>
     <button class="tubebtn" id="notchToggle" onclick="toggleNotch()">Notch 42/64Hz</button>
     <button class="tubebtn" id="phaseToggle" onclick="togglePhase()">Phase grave</button>
   </div>
@@ -525,8 +548,8 @@ async function refresh(){
     document.getElementById('tubeToggle').textContent='Lampes '+(tubeOn?'On':'Off');
     document.getElementById('loudToggle').classList.toggle('sel', !!s.loud);
     document.getElementById('loudToggle').textContent='Loudness '+(s.loud?'On':'Off');
-    document.getElementById('kbToggle').classList.toggle('sel', s.kick==='double'||(s.kick_fir&&s.kick==='avec'));
-    document.getElementById('kbToggle').textContent='Kick '+(s.kick||'?');
+    document.getElementById('kbToggle').classList.toggle('sel', s.variante==='petoin');
+    document.getElementById('kbToggle').textContent=s.variante==='petoin'?'D.Petoin':s.variante==='reference'?'R\u00e9f\u00e9rence':'Variante ?';
     document.getElementById('notchToggle').classList.toggle('sel', !!s.notch);
     document.getElementById('notchToggle').textContent='Notch 42/64Hz '+(s.notch?'On':'Off');
     {const b=document.getElementById('phaseToggle');b.classList.toggle('sel',s.phase===true);
@@ -553,6 +576,10 @@ function toggleTube(){
 function toggleLoud(){
   if(!lastStatus)return;
   setLoud(lastStatus.loud?0:1);
+}
+function toggleVariante(){
+  const v=(lastStatus&&lastStatus.variante==='petoin')?'reference':'petoin';
+  fetch('/variante?v='+v).then(()=>setTimeout(refresh,800));
 }
 function toggleKickbody(){
   if(!lastStatus)return;
@@ -587,6 +614,9 @@ class H(BaseHTTPRequestHandler):
             self._send(200, "text/plain", b"ok")
         elif u.path == "/loud":
             set_loud(q.get("on", ["0"])[0] == "1")
+            self._send(200, "text/plain", b"ok")
+        elif u.path == "/variante":
+            set_variante(q.get("v", [""])[0])
             self._send(200, "text/plain", b"ok")
         elif u.path == "/kick":
             set_kick(q.get("niveau", [""])[0])
