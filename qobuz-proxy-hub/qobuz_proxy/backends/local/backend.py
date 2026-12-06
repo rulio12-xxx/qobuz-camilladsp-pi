@@ -413,8 +413,14 @@ class LocalAudioBackend(AudioBackend):
         await self.clear_next_track()
         self._next_track_meta = metadata
         if self._streaming:
+            cached = self._cache.get(self._cache_key(metadata))
+            reuse = cached is not None and (cached.error is None or cached.frames_available > 0)
             self._next_prefetch_task = asyncio.create_task(self._prefetch_stream(url, metadata))
-            logger.info(f"Gapless: streaming next track {metadata.track_id} in advance")
+            if reuse:
+                state = "complete" if cached.done else "in progress"
+                logger.debug(f"Gapless: next track {metadata.track_id} already cached ({state})")
+            else:
+                logger.info(f"Gapless: streaming next track {metadata.track_id} in advance")
         else:
             self._next_prefetch_task = asyncio.create_task(self._download(url))
             logger.debug(f"Gapless: prefetching next track {metadata.track_id}")
