@@ -216,3 +216,16 @@ async def test_gapless_transition_into_streaming_next_track(serve):
     assert len(out) == len(pcm1) + len(PCM)
     assert np.max(np.abs(out[len(pcm1):] - PCM)) < 1e-3
     await backend.stop()
+
+
+async def test_non_flac_next_track_falls_back_to_whole_file(serve):
+    buf = io.BytesIO()
+    sf.write(buf, PCM[: RATE], RATE, format="WAV")  # stands in for an MP3 fallback
+    url = await serve(_Server(buf.getvalue(), rate_bps=5_000_000))
+    backend = await _backend()
+    await backend.set_next_track(url, _meta("9"))
+    audio = await backend._take_next_track_audio()
+    assert audio is not None
+    data, rate = audio
+    assert rate == RATE and len(data) == RATE
+    await backend.stop()

@@ -245,7 +245,17 @@ class LocalAudioBackend(AudioBackend):
         """
         pa = self._cache_get_or_start(url, metadata)
         self._next_stream = pa
-        await pa.wait_header()
+        try:
+            await pa.wait_header()
+        except Exception as e:  # noqa: BLE001
+            # Not streamable (e.g. Qobuz served an MP3 fallback): prefetch the
+            # whole file instead; _decode() then decodes it as before.
+            logger.info(f"Gapless: next track not streamable ({e}), downloading whole file")
+            self._cache.pop(self._cache_key(metadata), None)
+            if self._next_stream is pa:
+                self._next_stream = None
+            await pa.close()
+            return await self._download(url)  # type: ignore[return-value]
         return pa
 
     async def _download(self, url: str) -> bytes:
