@@ -29,7 +29,6 @@ PORT_LOCAL = int(os.environ.get("PORTAIL_PORT_REGLAGE", "8098"))
 DUREE_SESSION = 90 * 24 * 3600
 PAGES_DEFAUT = [
     [8100, "Domotique"],
-    [8101, "My Renault"],
     [8102, "Appairage chargeur"],
     [8103, "Stats voiture"],
 ]
