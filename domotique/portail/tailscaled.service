@@ -1,0 +1,11 @@
+[Unit]
+Description=Tailscale (mode utilisateur, sans root)
+After=network-online.target
+
+[Service]
+ExecStart=%h/tailscale/tailscaled --tun=userspace-networking --statedir=%h/.tailscale --socket=%h/.tailscale/tailscaled.sock --port=0
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
