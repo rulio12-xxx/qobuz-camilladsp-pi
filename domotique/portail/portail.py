@@ -32,7 +32,6 @@ PAGES_DEFAUT = [
     [8101, "My Renault"],
     [8102, "Appairage chargeur"],
     [8103, "Stats voiture"],
-    [5005, "CamillaDSP"],
 ]
 SAUTS = {"connection", "keep-alive", "proxy-authenticate", "proxy-authorization",
          "te", "trailers", "transfer-encoding", "upgrade", "host", "content-length"}
