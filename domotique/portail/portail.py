@@ -36,6 +36,13 @@ PAGES_DEFAUT = [
 ]
 SAUTS = {"connection", "keep-alive", "proxy-authenticate", "proxy-authorization",
          "te", "trailers", "transfer-encoding", "upgrade", "host", "content-length"}
+DOSSIER = Path(__file__).resolve().parent
+MANIFESTE = json.dumps({
+    "name": "Maison", "short_name": "Maison", "start_url": "/_portail/", "scope": "/",
+    "display": "standalone", "background_color": "#28468f", "theme_color": "#28468f", "lang": "fr",
+    "icons": [{"src": f"/_portail/icone-{n}.png", "sizes": f"{n}x{n}", "type": "image/png",
+               "purpose": "any maskable"} for n in (192, 512)],
+}).encode()
 _verrou = threading.Lock()
 _echecs = []  # horodatages des mots de passe faux
 
@@ -92,7 +99,10 @@ def session_valide(e, jeton):
 def page(titre, corps):
     return f"""<!doctype html><html lang=fr><head><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1">
-<title>{html.escape(titre)}</title><style>
+<title>{html.escape(titre)}</title>
+<link rel=manifest href="/_portail/manifest.json" crossorigin=use-credentials>
+<link rel=icon href="/_portail/icone-192.png"><link rel=apple-touch-icon href="/_portail/icone-192.png">
+<meta name=theme-color content="#28468f"><style>
 body{{font:17px system-ui,sans-serif;max-width:480px;margin:0 auto;padding:24px 16px;background:#f3f5f8;color:#14202c}}
 h1{{font-size:22px}} a.app{{display:block;background:#fff;border:1px solid #d3dae2;border-radius:12px;
 padding:16px;margin:10px 0;text-decoration:none;color:inherit;font-weight:600}}
@@ -160,6 +170,11 @@ class Public(Base):
     def traiter(self):
         e = lire_etat()
         chemin = self.path.split("?", 1)[0]
+        # fichiers publics de l'icône d'écran d'accueil (sans mot de passe)
+        if chemin == "/_portail/manifest.json":
+            return self.envoyer(200, MANIFESTE, "application/manifest+json")
+        if chemin in ("/_portail/icone-192.png", "/_portail/icone-512.png"):
+            return self.envoyer(200, (DOSSIER / chemin.rsplit("/", 1)[1]).read_bytes(), "image/png")
         if "hash" not in e:
             return self.envoyer(503, page("Portail", "<h1>Portail pas encore prêt</h1>"
                                 "<p>Le mot de passe n'a pas encore été choisi depuis la maison.</p>"))
